@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.9.6)  8 SEP 2025 21:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.9.6)  10 SEP 2025 01:18
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -469,45 +469,45 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.130 T
-       his system is intended for higher education institutes, that is, univ...
+l.128 	\item S
+              olo/Independent developers that need assistance in game playte...
 [1
 
 ]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-33.
+28.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-) [2] [3]
+) [2]
 Chapter 2.
-<figure/f1.jpg, id=194, 3366.5775pt x 2216.28pt>
+<figure/f1.jpg, id=190, 3366.5775pt x 2216.28pt>
 File: figure/f1.jpg Graphic file (type jpg)
 <use figure/f1.jpg>
-Package pdftex.def Info: figure/f1.jpg  used on input line 166.
+Package pdftex.def Info: figure/f1.jpg  used on input line 154.
 (pdftex.def)             Requested size: 284.52756pt x 187.28223pt.
-[4
+[3
 
  <./figure/f1.jpg>]
-<figure/f2.jpg, id=199, 3366.5775pt x 2216.28pt>
+<figure/f2.jpg, id=195, 3366.5775pt x 2216.28pt>
 File: figure/f2.jpg Graphic file (type jpg)
 <use figure/f2.jpg>
-Package pdftex.def Info: figure/f2.jpg  used on input line 191.
+Package pdftex.def Info: figure/f2.jpg  used on input line 179.
 (pdftex.def)             Requested size: 284.52756pt x 187.28223pt.
- [5 <./figure/f2.jpg>] [6]
+ [4 <./figure/f2.jpg>] [5]
 Chapter 3.
-[7
+[6
 
 ]
 Chapter 4.
-[8
+[7
 
-] [9] [10]
+] [8] [9]
 Appendix A.
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2020/03/24 1.8d listings language file
 )
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 320.
+nput line 308.
 
 (./code/hello.java
 LaTeX Font Info:    Trying to load font information for OMS+ptm on input line 1
@@ -519,9 +519,9 @@ LaTeX Font Info:    Font shape `OMS/ptm/m/n' in size <12> not available
 (Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 1.
 )
 (/home/ian/IdeaProjects/projdev400-tex-git/out/senior_proj_template.bbl
-[11
+[10
 
-]) [12
+]) [11
 
 ]
 (/home/ian/IdeaProjects/projdev400-tex-git/out/senior_proj_template.aux)
@@ -533,13 +533,13 @@ Package rerunfilecheck Info: File `senior_proj_template.out' has not changed.
 ### semi simple group (level 1) entered at line 47 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 12650 strings out of 480247
- 200348 string characters out of 5896107
- 662682 words of memory out of 5000000
+ 12649 strings out of 480247
+ 200341 string characters out of 5896107
+ 662680 words of memory out of 5000000
  30352 multiletter control sequences out of 15000+600000
  489032 words of font info for 62 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 67i,6n,77p,814b,1508s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 67i,6n,77p,711b,1508s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texl
@@ -547,10 +547,10 @@ ive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/
 fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw
 /times/utmri8a.pfb>
 Output written on /home/ian/IdeaProjects/projdev400-tex-git/out/senior_proj_tem
-plate.pdf (19 pages, 717941 bytes).
+plate.pdf (18 pages, 717559 bytes).
 PDF statistics:
- 301 PDF objects out of 1000 (max. 8388607)
- 265 compressed objects within 3 object streams
- 70 named destinations out of 1000 (max. 500000)
+ 296 PDF objects out of 1000 (max. 8388607)
+ 261 compressed objects within 3 object streams
+ 69 named destinations out of 1000 (max. 500000)
  235 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -48,7 +48,7 @@ Advisor: Dr Sanggyu Nam
 
 \chapter*{Abstract} 
 \addcontentsline{toc}{chapter}{Abstract}
-The purpose of this manuscript is to provide you with a template and some examples for properly formatting your senior project deliverables.... In general, the abstract should provide a clear and concise description of your work and should not exceed one page in length. 
+Video game development has become easier and more streamlined over the years, but despite the improvements in the programming workflows and game engines, many projects still experience issues with undetected software bugs late in its development cycle due to playtesting for quality assurance being a major bottleneck, either due to time or cost constraints. This paper would propose a possible solution to this problem in the form of a framework for a lightweight system that utilizes machine learning models to visually detect software bugs in video games, this would allow for an enhanced workflow and reduced costs in the playtesting phase for game development.
 
 
 \newpage
@@ -105,53 +105,41 @@ The acknowledgments should include any organizations and individuals involved in
 
 \chapter{Project Concept}
 
-In this chapter, you should write a good and concise introduction to your project. 
+In this chapter, the general idea and goal of the project will be discussed.
 
 \section{Summary}
 \label{sec:summary}
-What is  done in the project?  Example:
 
-This project designs and implement a website that allows students to take course evaluations online. The website also provides administrators summary information about courses and lecturers, and allows lecturers to compare their performance with different statistical measures of others (e.g. average across SIIT, upper quartile in school).
+\hspace{\parindent}This paper proposes a framework for bug detection in video games by utilizing machine learning models with emphasis on being lightweight and fast to operate. This system would need to be able to detect bugs visually with good accuracy without being able to access the source code of a game, as it is not a debugger. Different machine learning models would be trained on the same dataset and parameters, and by comparing those models within a resource-limited environment the most efficient model can be established, after which a framework can be built around said parameters and model with the best F1-score.
 
 \section{Motivation}
 \label{sec:motivation}
 
-What problem does the system solve? Why implement a new system, rather than using/purchasing an existing system? Example:
+\hspace{\parindent}The process of playtesting a video game for quality assurance in a development cycle is a major bottleneck for most game developers which can lead to a defective game that can reduce player engagement and player retention if not properly addressed. Automating all of this process can greatly reduce both monetary and time costs for developers. However this is very challenging due to the nature of software bugs which can be unpredictable and typically unlabeled rendering some detection methods unreliable, and others to require a large amount of computational power which translates directly to development cost which can be unsustainable.
 
-Current course evaluations at SIIT and many other academic institutions are performed manually: staff prepare forms and take to class, students fill in the forms, staff collect statistics. This is very time consuming, can be disruptive of lectures, and inflexible in the types of questions asked of students. Also, it is difficult to compare historical data, e.g. current evaluations against the past years. An online system can simplify the delivery of the evaluation to students, and provide users with fast access to detailed statistics from the evaluations.
-
-Although many universities use their own online evaluation system, there are software packages available such as ``courseval" (www.course-evaluation.com) and ``EvaluationKIT" (www.evaluationkit.com). These systems are generally quite complex (provide many features not necessary), are hosted (our data will be stored by the company) or costly. Developing a system in-house allows for easy integration with existing systems, tailoring of questions and scoring to internal requirements and ...
+\hspace{\parindent}Rather than completely replacing human playtesters, a tool could be implemented to augment their capabilities. By automating the detection of common, repeatable bugs, it frees up valuable human testers to focus on more complex, subtle, or subjective issues that require human intuition and creativity.
 
 \section{Users and Benefits}
 \label{sec:users}
 
-Who will use the system? Who will benefit from the system and how? Example:
-
-This system is intended for higher education institutes, that is, universities and university departments. The users of the system are:
+\hspace{\parindent}This system would be intended for anyone working in video game development regardless of the size of the team, this includes:
 
 \begin{itemize}
-	\item Students that undertake the evaluation. The benefits to students include: ability to perform evaluation at any time (not necessarily in class); can quickly review course syllabus while evaluating; can see past evaluations.
-	\item Lecturers that view the results for their courses. The benefits to lecturers include: ...
-	\item Administrators (e.g. Head of School, Director) that view the summary information. The benefits ...
-	\item Staff that enter course details. The benefits ...
-
+	\item Solo/Independent developers that need assistance in game playtesting. The benefits to this type of development team would primarily be the reduced testing time required since many independent developers employ the assistance of volunteers, and its light weight allowing it to be run on lower end hardware if necessary.
+	\item QA engineers in a game development team. The benefits to QA engineers would be its extensibility which can allow the same system to be applied to future projects with minimal tweaking.
+	\item Developer on a game development team. The benefits to a game developer are extensive, ranging from its utilization as a second line of defense in bug detection which can help flag potential issues that were missed during manual debugging.
 \end{itemize}
 
 
 \section{Typical Usage}
 \label{sec:usage}
-How will the system be used in a typical scenario? What are some of the key features? Example:
 
-The online course evaluation system will be populated with course information by staff, with most of the information being automatically transferred from Registration. Towards the end of a semester, students will have a fixed period to access the system and evaluate each course. Evaluation will involve filling in an online form. When evaluations are complete the system will collect summary information. Administrators will login and view/download reports on lecturers, courses, schools and other groupings. Reports will include useful statistics such as mean, median, quartiles, both for current semester and compared to past semesters. Lecturers will also be able to login and see a summary for their courses.
-
+\hspace{\parindent}Assuming the model is already trained, detection is accomplished by feeding batches of gameplay data into the system which will then stream each of the episodes, convert each frame into a grayscale window, and run the autoencoder. The system will then build an internal RS curve, check the data against the fixed validation threshold, and flag any episode containing a frame that crosses the threshold.
 
 \section{Main Challenges}
 \label{sec:challenges}
 
-What is  the hardest and/or most time consuming part of the project? Example:
-
-The main challenge of this project is the user interface. In particular, a user interface that allows students to select answers to different types of questions without requiring much effort (e.g. without the need to read instructions), and a user interface to allow administrators/lecturers to extract useful information from the evaluations (e.g. view summary statistics for all courses). A carefully designed user interface for students is important because any survey should be self-explanatory, fast to complete and ask relevant questions. The user interface for administrators will be difficult because they may desire many different views of the information (e.g. graphical vs numerical; per course, school, lecturer, year; correlations with different metrics).
-
+\hspace{\parindent}The main challenge of this project is currently the difficulty of finding a balance between processing speed and resource conservation for processing the data from the available dataset, the possibility of data leakage from mishandling windows from the same episodes, arbitrary threshold labeling, finding a simple and fair evaluation of each of the tested models, and controlling the parameters to ensure reproducible results.
 
 \chapter{Requirements Specification}
 
