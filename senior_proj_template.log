@@ -1,9 +1,12 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2025.8.29)  12 SEP 2025 14:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2025.8.29)  12 SEP 2025 15:28
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
 **senior_proj_template.tex
-(./senior_proj_template.tex
+
+(/home/kenny/Desktop/Folder 1/Onlineclassfiles/y4s1/css400 Proj/400texgit/senio
+r_proj_template.tex
 LaTeX2e <2022-11-01> patch level 1
 L3 programming layer <2023-02-22>
 (/usr/share/texlive/texmf-dist/tex/latex/base/report.cls
@@ -342,7 +345,8 @@ File: l3backend-pdftex.def 2023-01-16 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count298
 \l__pdf_internal_box=\box55
 )
-(./senior_proj_template.aux)
+(/home/kenny/Desktop/Folder 1/Onlineclassfiles/y4s1/css400 Proj/400texgit/senio
+r_proj_template.aux)
 \openout1 = `senior_proj_template.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 14.
@@ -434,7 +438,10 @@ Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 Package hyperref Info: Link coloring OFF on input line 14.
 
-(./senior_proj_template.out) (./senior_proj_template.out)
+(/home/kenny/Desktop/Folder 1/Onlineclassfiles/y4s1/css400 Proj/400texgit/senio
+r_proj_template.out)
+(/home/kenny/Desktop/Folder 1/Onlineclassfiles/y4s1/css400 Proj/400texgit/senio
+r_proj_template.out)
 \@outlinefile=\write3
 \openout3 = `senior_proj_template.out'.
 
@@ -446,7 +453,9 @@ st/fonts/enc/dvips/base/8r.enc}] [1
 
 ] [2
 
-] (./senior_proj_template.toc)
+]
+(/home/kenny/Desktop/Folder 1/Onlineclassfiles/y4s1/css400 Proj/400texgit/senio
+r_proj_template.toc)
 \tf@toc=\write4
 \openout4 = `senior_proj_template.toc'.
 
@@ -454,24 +463,33 @@ st/fonts/enc/dvips/base/8r.enc}] [1
 
 ] [4
 
-] [5]
+]
+(/home/kenny/Desktop/Folder 1/Onlineclassfiles/y4s1/css400 Proj/400texgit/senio
+r_proj_template.lof)
+\tf@lof=\write5
+\openout5 = `senior_proj_template.lof'.
+
+ [5
+
+]
 Chapter 1.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.126 	\item S
+l.128 	\item S
               olo/Independent developers that need assistance in game playte...
 [1
 
 ]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-26.
+28.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [2]
-(./senior_proj_template.aux)
+(/home/kenny/Desktop/Folder 1/Onlineclassfiles/y4s1/css400 Proj/400texgit/senio
+r_proj_template.aux)
 Package rerunfilecheck Info: File `senior_proj_template.out' has not changed.
 (rerunfilecheck)             Checksum: 8549C529E73ED6C71DB4CAB721A5F985;1241.
  )
@@ -480,19 +498,20 @@ Package rerunfilecheck Info: File `senior_proj_template.out' has not changed.
 ### semi simple group (level 1) entered at line 47 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 12292 strings out of 477985
- 197481 string characters out of 5839380
+ 12300 strings out of 477985
+ 198840 string characters out of 5839380
  1855388 words of memory out of 6000000
- 32332 multiletter control sequences out of 15000+600000
+ 32335 multiletter control sequences out of 15000+600000
  526658 words of font info for 59 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  75i,6n,77p,711b,570s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb
 ></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on senior_proj_template.pdf (8 pages, 40812 bytes).
+Output written on "/home/kenny/Desktop/Folder 1/Onlineclassfiles/y4s1/css400 Pr
+oj/400texgit/senior_proj_template.pdf" (8 pages, 40870 bytes).
 PDF statistics:
- 111 PDF objects out of 1000 (max. 8388607)
- 96 compressed objects within 1 object stream
- 18 named destinations out of 1000 (max. 500000)
+ 113 PDF objects out of 1000 (max. 8388607)
+ 98 compressed objects within 1 object stream
+ 19 named destinations out of 1000 (max. 500000)
  89 words of extra memory for PDF output out of 10000 (max. 10000000)
 
