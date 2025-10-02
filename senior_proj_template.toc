@@ -12,5 +12,5 @@
 \contentsline {subsection}{\numberline {2.1.2}Functions}{5}{subsection.2.1.2}%
 \contentsline {section}{\numberline {2.2}Requirements}{5}{section.2.2}%
 \contentsline {subsection}{\numberline {2.2.1}General}{5}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Authentication}{6}{subsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.2.3}Reporting}{6}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.2}function1}{6}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}function2}{6}{subsection.2.2.3}%

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2025.8.29)  2 OCT 2025 13:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2025.8.29)  2 OCT 2025 14:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -482,8 +482,14 @@ File: figure/f2.jpg Graphic file (type jpg)
 Package pdftex.def Info: figure/f2.jpg  used on input line 178.
 (pdftex.def)             Requested size: 284.52756pt x 187.28223pt.
  [5 <./figure/f2.jpg>] [6] (./senior_proj_template.aux)
-Package rerunfilecheck Info: File `senior_proj_template.out' has not changed.
-(rerunfilecheck)             Checksum: FB241E91CC67C1F3368412C7671876E9;1885.
+
+Package rerunfilecheck Warning: File `senior_proj_template.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `senior_proj_template.out':
+(rerunfilecheck)             Before: FB241E91CC67C1F3368412C7671876E9;1885
+(rerunfilecheck)             After:  C13AE34077B1F35F1F56AFD8CC68356F;1860.
  )
 (\end occurred inside a group at level 1)
 
@@ -499,7 +505,7 @@ Here is how much of TeX's memory you used:
  75i,6n,77p,966b,608s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb
 ></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on senior_proj_template.pdf (9 pages, 676132 bytes).
+Output written on senior_proj_template.pdf (9 pages, 676226 bytes).
 PDF statistics:
  149 PDF objects out of 1000 (max. 8388607)
  130 compressed objects within 2 object streams
