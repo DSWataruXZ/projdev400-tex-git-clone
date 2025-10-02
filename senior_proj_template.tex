@@ -48,15 +48,15 @@ Advisor: Dr Sanggyu Nam
 
 \chapter*{Abstract} 
 \addcontentsline{toc}{chapter}{Abstract}
-Video game development has become easier and more streamlined over the years, but despite the improvements in the programming workflows and game engines, many projects still experience issues with undetected software bugs late in its development cycle due to playtesting for quality assurance being a major bottleneck, either due to time or cost constraints. This paper would propose a possible solution to this problem in the form of a framework for a lightweight system that utilizes machine learning models to visually detect software bugs in video games, this would allow for an enhanced workflow and reduced costs in the playtesting phase for game development.
+Video game development has become easier and more streamlined over the years, but despite the improvements in programming workflows and game engines, many projects still experience issues with undetected software bugs late in its development cycle due to play testing for quality assurance being a major bottleneck, either due to time or cost constraints. This paper would propose a possible solution to this problem in the form of a framework for a lightweight system that utilizes machine learning models to visually detect software bugs in video games, this would allow for an enhanced workflow and reduced costs in the play testing phase for game development.
 
 
-\newpage
-
-\chapter*{Acknowledgements} 
-\addcontentsline{toc}{chapter}{Acknowledgments} 
-
-WIP
+%\newpage
+%
+%\chapter*{Acknowledgements} 
+%\addcontentsline{toc}{chapter}{Acknowledgments} 
+%
+%WIP
 
 \newpage
 
@@ -66,31 +66,31 @@ WIP
 \tableofcontents
 %%%% END: TABLE OF CONTENT %%%%
 
-\newpage
+%\newpage
+%
+%\chapter*{Abbreviations}
+%\addcontentsline{toc}{chapter}{Abbreviations} 
+%
+%\vspace{0.5cm}
+%
+%\noindent WIP
+%\vspace{0.5cm}
+%\begin{flushleft}
+%\begin{tabular}[hbtp]{ll}
+%    {abbr}        &   {explanation} \\
+%    {abbr}        &   {explanation} \\
+%    {abbr}        &   {explanation} \\
+%\end{tabular}
+%\end{flushleft}
 
-\chapter*{Abbreviations}
-\addcontentsline{toc}{chapter}{Abbreviations} 
-
-\vspace{0.5cm}
-
-\noindent WIP
-\vspace{0.5cm}
-\begin{flushleft}
-\begin{tabular}[hbtp]{ll}
-    {abbr}        &   {explanation} \\
-    {abbr}        &   {explanation} \\
-    {abbr}        &   {explanation} \\
-\end{tabular}
-\end{flushleft}
-
-\newpage
-
-%%%% BEGIN: FIGURES %%%%
-\addcontentsline{toc}{chapter}{List of Figures}
-\listoffigures
-\noindent WIP
-%% NOTE: Uncomment above to show figure list
-%%%% END: FIGURES %%%%
+%\newpage
+%
+%%%%% BEGIN: FIGURES %%%%
+%\addcontentsline{toc}{chapter}{List of Figures}
+%\listoffigures
+%\noindent WIP
+%%% NOTE: Uncomment above to show figure list
+%%%%% END: FIGURES %%%%
 
 
 \newpage
@@ -98,31 +98,28 @@ WIP
 \pagenumbering{arabic}
 \setcounter{chapter}{0}
 \setcounter{section}{0}
-\newcommand{\thechapter}{\arabic{chapter}}
 
 %%%% BEGIN: CHAPTER 1: INTRODUCTION %%%%
 %\input{5-introduction}
 
 \chapter{Project Concept}
 
-In this chapter, the general idea and goals of the project will be discussed.
-
 \section{Summary}
 \label{sec:summary}
 
-\hspace{\parindent}This paper proposes a framework for bug detection in video games by utilizing machine learning models with emphasis on being lightweight and fast to operate. This system would need to be able to detect bugs visually with good accuracy without being able to access the source code of a game, as it is not a debugger. Different machine learning models would be trained on the same dataset and parameters, and by comparing those models within a resource-limited environment the most efficient model can be established, after which a framework can be built around said parameters and model with the best F1-score.
+This paper proposes a framework for bug detection in video games by utilizing machine learning models with emphasis on being lightweight and fast to operate. This system would need to be able to detect bugs visually with good accuracy without being able to access the source code of a game, as it is not a debugger. Different machine learning models would be trained on the same dataset and parameters, and by comparing those models within a resource-limited environment the most efficient model can be established, after which a framework can be built around said parameters and model with the best F1-score.
 
 \section{Motivation}
 \label{sec:motivation}
 
-\hspace{\parindent}The process of playtesting a video game for quality assurance in a development cycle is a major bottleneck for most game developers which can lead to a defective game that can reduce player engagement and player retention if not properly addressed. Automating all of this process can greatly reduce both monetary and time costs for developers. However this is very challenging due to the nature of software bugs which can be unpredictable and typically unlabeled rendering some detection methods unreliable, and others to require a large amount of computational power which translates directly to development cost which can be unsustainable.
+The process of play testing a video game for quality assurance in a development cycle is a major bottleneck for most game developers which can lead to a defective game that can reduce player engagement and retention if not properly addressed. Automating all of this process can greatly reduce both monetary and time costs for developers. However this is very challenging due to the nature of software bugs which can be unpredictable and typically unlabeled rendering some detection methods unreliable, and others to require a large amount of computational power which translates directly to development cost which can be unsustainable.
 
-\hspace{\parindent}Rather than completely replacing human playtesters, a tool could be implemented to augment their capabilities. By automating the detection of common, repeatable bugs, it frees up valuable human testers to focus on more complex, subtle, or subjective issues that require human intuition and creativity.
+Rather than completely replacing human play testers, a tool could be implemented to augment their capabilities. By automating the detection of common, repeatable bugs, it frees up valuable human testers to focus on more complex, subtle, or subjective issues that require human intuition and creativity.
 
 \section{Users and Benefits}
 \label{sec:users}
 
-\hspace{\parindent}This system would be intended for anyone working in video game development regardless of the size of the team, this includes:
+This system would be intended for anyone working in video game development regardless of the size of the team, this includes:
 
 \begin{itemize}
 	\item Solo/Independent developers that need assistance in game playtesting. The benefits to this type of development team would primarily be the reduced testing time required since many independent developers employ the assistance of volunteers, and its light weight allowing it to be run on lower end hardware if necessary.
@@ -134,85 +131,85 @@ In this chapter, the general idea and goals of the project will be discussed.
 \section{Typical Usage}
 \label{sec:usage}
 
-\hspace{\parindent}Larger studios that already maintain in-house quality assurance teams, this tool can be integrated into their established workflows to optimize testing at scale. Larger studios face the challenge of coordinating across multiple teams and handling massive volumes of test data. Here the system provides value by automatically generating unified reports reducing redundancy between teams, and streamlining the process of addressing bugs across different modules of the game. Its ability to scale makes it particularly useful for regression testing during frequent builds and updates, ensuring the quality remains consistent.
+Larger studios that already maintain in-house quality assurance teams, this tool can be integrated into their established workflows to optimize testing at scale. Larger studios face the challenge of coordinating across multiple teams and handling massive volumes of test data. Here the system provides value by automatically generating unified reports reducing redundancy between teams, and streamlining the process of addressing bugs across different modules of the game. Its ability to scale makes it particularly useful for regression testing during frequent builds and updates, ensuring the quality remains consistent.
 
-\hspace{\parindent}This is especially relevant for larger studios that already maintain in-house quality assurance teams, this tool can be integrated into their established workflows to optimize testing at scale. Larger studios face the challenge of coordinating across multiple teams and handling massive volumes of test data. Here the system provides value by automatically generating unified reports reducing redundancy between teams, and streamlining the process of addressing bugs across different versions of the game. Its scalability makes it particularly useful for regression testing during frequent builds and updates, ensuring the quality remains consistent. As for smaller or independent studios, this framework can help assist in bug reports post-release, by identifying the bug from submitted gameplay footage, eliminating the need for players to fill in a report, and for the small team to have to manually identify the bug.
+This is especially relevant for larger studios that already maintain in-house quality assurance teams, this tool can be integrated into their established workflows to optimize testing at scale. Larger studios face the challenge of coordinating across multiple teams and handling massive volumes of test data. Here the system provides value by automatically generating unified reports reducing redundancy between teams, and streamlining the process of addressing bugs across different versions of the game. Its scalability makes it particularly useful for regression testing during frequent builds and updates, ensuring the quality remains consistent. As for smaller or independent studios, this framework can help assist in bug reports post-release, by identifying the bug from submitted gameplay footage, eliminating the need for players to fill in a report, and for the small team to have to manually identify the bug.
 
 \section{Main Challenges}
 \label{sec:challenges}
 
-\hspace{\parindent}When performing pre-processing for the dataset, the data must be extracted from a twice compressed archive, first from a .zip file into a tarball, then into a numpy object, which will be split into episodes, and then again into windows. Data leakage occurs when a window contains duplicated frames from the same episode. This can be problematic due to the fact that a data leakage can inflate results and cause the model to become inaccurate when trained with this improperly converted data. The issue is currently being addressed by simply limiting the amount of times the data is splitted to just episodes, since each episode has an ID assigned to it, they can be tracked in a manifest to check for intersection between splits and correct mapping of one file to one episode to one split.
+When preparing the dataset for processing, data must be extracted from a twice-compressed archive, first from a .zip file into a .tar file, then from a .tar file into a NumPy object, which will then be split into episodes, and then again into windows. Data leakage occurs when a window contains duplicated frames from the same episode. This can be problematic due to the fact that a data leakage can inflate results and cause the model trained with this improperly converted data to become inaccurate. The issue is currently being addressed by simply limiting the amount of times the data is split to just episodes, since each episode has an ID assigned to it, they can be tracked in a manifest to check for intersection between splits and correct mapping of file to episode.
 
-%\chapter{Requirements Specification}
-%
-%\section{System Description}
-%The Online Course Evaluation System (OCES) is a website that allows students to evaluate courses taken during the semester. Rather than a paper-based evaluation currently used, students will visit the website in a pre-defined period towards the end of the semester, and evaluate the course contents and lecturer. This system will allow staff, lecturers and management to rapidly collect information from the evaluations. It will show reports for different users, e.g. allow lecturers to compare their evaluations against school and institute averages, allow management to view trends in evaluations across schools, lecturers and semesters.
-%
-%\subsection{Perspective}
-%The relationship between OCES and other systems and users is shown in Figure \ref{fig2}.
-%
-%\begin{figure}[h]
-%\begin{center}
-%\includegraphics[keepaspectratio=true,width=10cm]{figure/f1}
-%\end{center}
-%\caption{System Perspective}
-%\label{fig2}
-%\end{figure}
-%
-%
-%The functions are summarised as:
-%
-%\begin{itemize}
-%		\item Authentication: connects with the external SIIT Authentication system to check user logins and determine the access control
-%		\item Course Setup: allows staff to add new courses, including who is the lecturer/TA for each course
-%		\item Evaluation: allows students to perform the evaluation
-%		\item Reporting: allows different types of users to produce summary reports from a set of evaluations. PDF reports may be stored in the external SIIT Document Management system.
-%\end{itemize}
-%
-%
-%
-%
-%\subsection{Functions}
-%
-%The functions of OCES are shown in Figure 2.
-%
-%\begin{figure}[h]
-%\begin{center}
-%\includegraphics[keepaspectratio=true,width=10cm]{figure/f2}
-%\end{center}
-%\caption{System functions}
-%\label{fig1}
-%\end{figure}
-%
-%\section{Requirements}
-%
-%The requirements of the system are listed in the following subsections.
-%
-%
-%\subsection{General}
-%
-%	\begin{itemize}
-%		\item[G1] OCES must ....
-%		\item[G2] OCES should ....
-%		\item[G3] OCES may ....
-%	\end{itemize}
-%
-%\subsection{Authentication}
-%
-%	\begin{itemize}
-%		\item[A1] The Authentication module must ....
-%		\item[A2] The Authentication module should ....
-%		\item[A3] The Authentication module may ....
-%	\end{itemize}
-%
-%\subsection{Reporting}
-%
-%	\begin{itemize}
-%		\item[R1] The Reporting module must  ....
-%		\item[R2] The Reporting module must  ....
-%		\item[R3] The Reporting module must  ....
-%	\end{itemize}
-%
+\chapter{Requirements Specification}
+
+\section{System Description}
+The Online Course Evaluation System (OCES) is a website that allows students to evaluate courses taken during the semester. Rather than a paper-based evaluation currently used, students will visit the website in a pre-defined period towards the end of the semester, and evaluate the course contents and lecturer. This system will allow staff, lecturers and management to rapidly collect information from the evaluations. It will show reports for different users, e.g. allow lecturers to compare their evaluations against school and institute averages, allow management to view trends in evaluations across schools, lecturers and semesters.
+
+\subsection{Perspective}
+The relationship between OCES and other systems and users is shown in Figure \ref{fig2}.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[keepaspectratio=true,width=10cm]{figure/f1}
+\end{center}
+\caption{System Perspective}
+\label{fig2}
+\end{figure}
+
+
+The functions are summarized as:
+
+\begin{itemize}
+		\item Authentication: connects with the external SIIT Authentication system to check user logins and determine the access control
+		\item Course Setup: allows staff to add new courses, including who is the lecturer/TA for each course
+		\item Evaluation: allows students to perform the evaluation
+		\item Reporting: allows different types of users to produce summary reports from a set of evaluations. PDF reports may be stored in the external SIIT Document Management system.
+\end{itemize}
+
+
+
+
+\subsection{Functions}
+
+The functions of OCES are shown in Figure 2.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[keepaspectratio=true,width=10cm]{figure/f2}
+\end{center}
+\caption{System functions}
+\label{fig1}
+\end{figure}
+
+\section{Requirements}
+
+The requirements of the system are listed in the following subsections.
+
+
+\subsection{General}
+
+	\begin{itemize}
+		\item[G1] OCES must ....
+		\item[G2] OCES should ....
+		\item[G3] OCES may ....
+	\end{itemize}
+
+\subsection{Authentication}
+
+	\begin{itemize}
+		\item[A1] The Authentication module must ....
+		\item[A2] The Authentication module should ....
+		\item[A3] The Authentication module may ....
+	\end{itemize}
+
+\subsection{Reporting}
+
+	\begin{itemize}
+		\item[R1] The Reporting module must  ....
+		\item[R2] The Reporting module must  ....
+		\item[R3] The Reporting module must  ....
+	\end{itemize}
+
 %\chapter{Design Specification}
 %Describes how the features will work in your system. The design specification should include both 'what' and 'why'. That is, what is the design and why did you choose to design it that way. The 'why' part is also called rationale or justification, and is especially important when describing key parts of your system: “A key feature of our game is the manner in which points accrue when a player kills an opponent. Points are gained/lost according to the algorithm below ... . The reason we choose this approach is ... .”.
 %
