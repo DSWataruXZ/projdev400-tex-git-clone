@@ -107,7 +107,7 @@ Video game development has become easier and more streamlined over the years, bu
 \section{Summary}
 \label{sec:summary}
 
-This paper proposes a framework for bug detection in video games by utilizing machine learning models with emphasis on being lightweight and fast to operate. This system would need to be able to detect bugs visually with good accuracy without being able to access the source code of a game, as it is not a debugger. Different machine learning models would be trained on the same dataset and parameters, and by comparing those models within a resource-limited environment the most efficient model can be established, after which a framework can be built around said parameters and model with the best F1-score.
+This paper will attempt to proposes a framework for bug detection in video games by utilizing machine learning models with emphasis on being lightweight and fast to operate. The system should be able to detect bugs visually with good accuracy without being able to access the source code of a game, as it is not a debugger. Different machine learning models would be trained on the same dataset and parameters, and by comparing those models within a resource-limited environment the most efficient model can be established, after which a framework can be built around said parameters and model with the best F1-score.
 
 \section{Motivation}
 \label{sec:motivation}
@@ -119,10 +119,10 @@ Rather than completely replacing human play testers, a tool could be implemented
 \section{Users and Benefits}
 \label{sec:users}
 
-This system would be intended for anyone working in video game development regardless of the size of the team, this includes:
+This framework is intended to be used by anyone working in video game development regardless of the size of the team, this includes:
 
 \begin{itemize}
-	\item Solo/Independent developers that need assistance in game playtesting. The benefits to this type of development team would primarily be the reduced testing time required since many independent developers employ the assistance of volunteers, and its light weight allowing it to be run on lower end hardware if necessary.
+	\item Solo/Independent developers that need assistance in game play testing. The benefits to this type of development team would primarily be the reduced testing time required since many independent developers employ the assistance of volunteers, and its light weight allowing it to be run on lower end hardware if necessary.
 	\item QA engineers in a game development team. The benefits to QA engineers would be its extensibility which can allow the same system to be applied to future projects with minimal tweaking.
 	\item Developer on a game development team. The benefits to a game developer are extensive, ranging from its utilization as a second line of defense in bug detection which can help flag potential issues that were missed during manual debugging.
 \end{itemize}
@@ -133,7 +133,7 @@ This system would be intended for anyone working in video game development regar
 
 Larger studios that already maintain in-house quality assurance teams, this tool can be integrated into their established workflows to optimize testing at scale. Larger studios face the challenge of coordinating across multiple teams and handling massive volumes of test data. Here the system provides value by automatically generating unified reports reducing redundancy between teams, and streamlining the process of addressing bugs across different modules of the game. Its ability to scale makes it particularly useful for regression testing during frequent builds and updates, ensuring the quality remains consistent.
 
-This is especially relevant for larger studios that already maintain in-house quality assurance teams, this tool can be integrated into their established workflows to optimize testing at scale. Larger studios face the challenge of coordinating across multiple teams and handling massive volumes of test data. Here the system provides value by automatically generating unified reports reducing redundancy between teams, and streamlining the process of addressing bugs across different versions of the game. Its scalability makes it particularly useful for regression testing during frequent builds and updates, ensuring the quality remains consistent. As for smaller or independent studios, this framework can help assist in bug reports post-release, by identifying the bug from submitted gameplay footage, eliminating the need for players to fill in a report, and for the small team to have to manually identify the bug.
+This is especially relevant for larger studios that already maintain in-house quality assurance teams, this tool can be integrated into their established workflows to optimize testing at scale. Larger studios face the challenge of coordinating across multiple teams and handling massive volumes of test data. Here the system provides value by automatically generating unified reports reducing redundancy between teams, and streamlining the process of addressing bugs across different versions of the game. Its scalability makes it particularly useful for regression testing during frequent builds and updates, ensuring the quality remains consistent. As for smaller or independent studios, this framework can help assist in bug reports post-release, by identifying the bug from submitted gameplay footage, eliminating the need for players to fill in a report, and for the small team to manually identify the bug.
 
 \section{Main Challenges}
 \label{sec:challenges}
@@ -143,68 +143,69 @@ When preparing the dataset for processing, data must be extracted from a twice-c
 \chapter{Requirements Specification}
 
 \section{System Description}
-The Online Course Evaluation System (OCES) is a website that allows students to evaluate courses taken during the semester. Rather than a paper-based evaluation currently used, students will visit the website in a pre-defined period towards the end of the semester, and evaluate the course contents and lecturer. This system will allow staff, lecturers and management to rapidly collect information from the evaluations. It will show reports for different users, e.g. allow lecturers to compare their evaluations against school and institute averages, allow management to view trends in evaluations across schools, lecturers and semesters.
+The proposed lightweight video game bug detection framework would be able to process a gameplay video from play testing into a form that can be used by the bug detection system to identify unintended game behavior and classify them if present. By generating a bug report based on the bug detection system evaluation of the gameplay video, the framework would allow a quality assurance engineer to easily sort out any point of interest in a play testing session.
 
 \subsection{Perspective}
-The relationship between OCES and other systems and users is shown in Figure \ref{fig2}.
+Relationship between the bug detection system and other systems outlined in the framework will be shown in Figure \ref{fig1}.
 
 \begin{figure}[h]
 \begin{center}
-\includegraphics[keepaspectratio=true,width=10cm]{figure/f1}
+\includegraphics[keepaspectratio=true,width=10cm]{figure/fig01}
 \end{center}
-\caption{System Perspective}
-\label{fig2}
+\caption{Framework Perspective}
+\label{fig1}
 \end{figure}
 
+\subsection{Functions}
+
+Functions of the system are shown in Figure \ref{fig2}.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[keepaspectratio=true,width=10cm]{figure/fig02}
+\end{center}
+\caption{System functions}
+\label{fig2}
+\end{figure}
 
 The functions are summarized as:
 
 \begin{itemize}
-		\item Authentication: connects with the external SIIT Authentication system to check user logins and determine the access control
-		\item Course Setup: allows staff to add new courses, including who is the lecturer/TA for each course
-		\item Evaluation: allows students to perform the evaluation
-		\item Reporting: allows different types of users to produce summary reports from a set of evaluations. PDF reports may be stored in the external SIIT Document Management system.
+	\item Gameplay Processing: Converts game recording into appropriate format. Ensures that proceeding modules can function as intended.
+	\item Evaluation: Checks processed game recording for bugs. 
+	\item Classification: Identify the type of bug detected. Enumerates the unintended behaviors.
+	\item Report Summary: Creates a concise reporting for bug classification.
 \end{itemize}
-
-
-
-
-\subsection{Functions}
-
-The functions of OCES are shown in Figure 2.
-
-\begin{figure}[h]
-\begin{center}
-\includegraphics[keepaspectratio=true,width=10cm]{figure/f2}
-\end{center}
-\caption{System functions}
-\label{fig1}
-\end{figure}
 
 \section{Requirements}
 
 \subsection{General}
 
 	\begin{itemize}
-		\item[G1] OCES must ....
-		\item[G2] OCES should ....
-		\item[G3] OCES may ....
+		\item[G1] The bug detection system must identify unintended behavior in video games.
+		\item[G2] The bug detection system should summarize the report into a concise form.
+		\item[G3] The bug detection system should be lightweight and fast.
 	\end{itemize}
 
-\subsection{function1}
+\subsection{Gameplay Processing}
 
 	\begin{itemize}
-		\item[A1] The Authentication module must ....
-		\item[A2] The Authentication module should ....
-		\item[A3] The Authentication module may ....
+		\item[GP1] The gameplay processing module must adjust the input into windows.
+		\item[GP2] The gameplay processing module must enforce episode safe splits.
 	\end{itemize}
 
-\subsection{function2}
+\subsection{Evaluation}
 
 	\begin{itemize}
-		\item[R1] The Reporting module must  ....
-		\item[R2] The Reporting module must  ....
-		\item[R3] The Reporting module must  ....
+		\item[R1] The evaluation module must compute the probabilistic score for each bug category.
+		\item[R2] The evaluation module must compute the probabilistic score for existence of a bug.
+	\end{itemize}
+	
+\subsection{Classification}
+
+	\begin{itemize}
+		\item[C1] The classification module must determine type of the bug.
+		\item[C2] The classification module must determine existence of the bug.
 	\end{itemize}
 
 %\chapter{Design Specification}

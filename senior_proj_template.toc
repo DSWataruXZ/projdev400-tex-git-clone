@@ -9,8 +9,9 @@
 \contentsline {chapter}{\numberline {2}Requirements Specification}{4}{chapter.2}%
 \contentsline {section}{\numberline {2.1}System Description}{4}{section.2.1}%
 \contentsline {subsection}{\numberline {2.1.1}Perspective}{4}{subsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.1.2}Functions}{5}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.2}Functions}{4}{subsection.2.1.2}%
 \contentsline {section}{\numberline {2.2}Requirements}{5}{section.2.2}%
 \contentsline {subsection}{\numberline {2.2.1}General}{5}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}function1}{6}{subsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.2.3}function2}{6}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.2}Gameplay Processing}{5}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Evaluation}{5}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Classification}{5}{subsection.2.2.4}%
