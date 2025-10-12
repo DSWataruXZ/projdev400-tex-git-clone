@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.9.6)  5 OCT 2025 16:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.9.6)  12 OCT 2025 19:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -463,47 +463,45 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [2] [3]
 Chapter 2.
-<figure/fig01.png, id=111, 680.5425pt x 86.3225pt>
-File: figure/fig01.png Graphic file (type png)
-<use figure/fig01.png>
-Package pdftex.def Info: figure/fig01.png  used on input line 153.
-(pdftex.def)             Requested size: 284.52756pt x 36.09055pt.
-<figure/fig02.png, id=114, 827.09pt x 140.525pt>
-File: figure/fig02.png Graphic file (type png)
-<use figure/fig02.png>
-Package pdftex.def Info: figure/fig02.png  used on input line 165.
-(pdftex.def)             Requested size: 284.52756pt x 48.3418pt.
 [4
 
- <./figure/fig01.png> <./figure/fig02.png>] [5] (./senior_proj_template.aux)
+]
+Chapter 3.
+<figure/fig01.png, id=131, 680.5425pt x 86.3225pt>
+File: figure/fig01.png Graphic file (type png)
+<use figure/fig01.png>
+Package pdftex.def Info: figure/fig01.png  used on input line 158.
+(pdftex.def)             Requested size: 284.52756pt x 36.09055pt.
+<figure/fig02.png, id=134, 827.09pt x 140.525pt>
+File: figure/fig02.png Graphic file (type png)
+<use figure/fig02.png>
+Package pdftex.def Info: figure/fig02.png  used on input line 170.
+(pdftex.def)             Requested size: 284.52756pt x 48.3418pt.
+[5
 
-Package rerunfilecheck Warning: File `senior_proj_template.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `senior_proj_template.out':
-(rerunfilecheck)             Before: 3B6D216C8B76A082B529320392B78376;1918
-(rerunfilecheck)             After:  6DDB47622BB77D2381904F54337BA391;2050.
+ <./figure/fig01.png> <./figure/fig02.png>] [6] (./senior_proj_template.aux)
+Package rerunfilecheck Info: File `senior_proj_template.out' has not changed.
+(rerunfilecheck)             Checksum: 941BEC28F677FE395CBC1D900BC50223;2283.
  )
 (\end occurred inside a group at level 1)
 
 ### semi simple group (level 1) entered at line 47 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 12193 strings out of 480247
- 195095 string characters out of 5896107
+ 12199 strings out of 480247
+ 195163 string characters out of 5896107
  482043 words of memory out of 5000000
- 29961 multiletter control sequences out of 15000+600000
+ 29964 multiletter control sequences out of 15000+600000
  485256 words of font info for 57 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 67i,6n,77p,958b,456s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 67i,6n,77p,958b,458s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</us
 r/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive
 /texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on senior_proj_template.pdf (8 pages, 63341 bytes).
+Output written on senior_proj_template.pdf (9 pages, 65383 bytes).
 PDF statistics:
- 150 PDF objects out of 1000 (max. 8388607)
- 130 compressed objects within 2 object streams
- 27 named destinations out of 1000 (max. 500000)
- 139 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 168 PDF objects out of 1000 (max. 8388607)
+ 147 compressed objects within 2 object streams
+ 30 named destinations out of 1000 (max. 500000)
+ 163 words of extra memory for PDF output out of 10000 (max. 10000000)
 

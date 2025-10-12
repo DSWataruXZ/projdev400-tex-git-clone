@@ -107,7 +107,7 @@ Video game development has become easier and more streamlined over the years, bu
 \section{Summary}
 \label{sec:summary}
 
-This paper will attempt to proposes a framework for bug detection in video games by utilizing machine learning models with emphasis on being lightweight and fast to operate. The system should be able to detect bugs visually with good accuracy without being able to access the source code of a game, as it is not a debugger. Different machine learning models would be trained on the same dataset and parameters, and by comparing those models within a resource-limited environment the most efficient model can be established, after which a framework can be built around said parameters and model with the best F1-score.
+This project will attempt to propose a framework for bug detection in video games by utilizing machine learning models with emphasis on being lightweight and fast to operate. The system should be able to detect bugs visually with good accuracy without being able to access the source code of a game, as it is not a debugger. Different machine learning models would be trained on the same dataset and parameters, and by comparing those models within a resource-limited environment the most efficient model can be established, after which a framework can be built around said parameters and model with the best F1-score.
 
 \section{Motivation}
 \label{sec:motivation}
@@ -119,7 +119,7 @@ Rather than completely replacing human play testers, a tool could be implemented
 \section{Users and Benefits}
 \label{sec:users}
 
-This framework is intended to be used by anyone working in video game development regardless of the size of the team, this includes:
+This framework is intended to be used by anyone working in video game development regardless of the team size, this includes:
 
 \begin{itemize}
 	\item Solo/Independent developers that need assistance in game play testing. The benefits to this type of development team would primarily be the reduced testing time required since many independent developers employ the assistance of volunteers, and its light weight allowing it to be run on lower end hardware if necessary.
@@ -139,6 +139,11 @@ This is especially relevant for larger studios that already maintain in-house qu
 \label{sec:challenges}
 
 When preparing the dataset for processing, data must be extracted from a twice-compressed archive, first from a .zip file into a .tar file, then from a .tar file into a NumPy object, which will then be split into episodes, and then again into windows. Data leakage occurs when a window contains duplicated frames from the same episode. This can be problematic due to the fact that a data leakage can inflate results and cause the model trained with this improperly converted data to become inaccurate. The issue is currently being addressed by simply limiting the amount of times the data is split to just episodes, since each episode has an ID assigned to it, they can be tracked in a manifest to check for intersection between splits and correct mapping of file to episode.
+
+\chapter{Related Work}
+
+\section{World of Bugs}
+From “World of Bugs: A Platform for Automated Bug Detection in 3D Video Games”. The dataset contains labeled bug categories (e.g. missing textures, visual artifacts, black-screen) and a reproducible setup. This offers a controlled environment to benchmark different machine learning algorithms suitable for our purpose of comparing lightweight detectors optimized for F1.
 
 \chapter{Requirements Specification}
 
