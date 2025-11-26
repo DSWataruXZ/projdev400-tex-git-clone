@@ -68,8 +68,8 @@ Video game development has become easier and more streamlined over the years, bu
 
 %\newpage
 %
-%\chapter*{Abbreviations}
-%\addcontentsline{toc}{chapter}{Abbreviations} 
+%\chapter*{Abbreviations & Definitions}
+%\addcontentsline{toc}{chapter}{Abbreviations & Definitions}
 %
 %\vspace{0.5cm}
 %
@@ -77,20 +77,19 @@ Video game development has become easier and more streamlined over the years, bu
 %\vspace{0.5cm}
 %\begin{flushleft}
 %\begin{tabular}[hbtp]{ll}
-%    {abbr}        &   {explanation} \\
-%    {abbr}        &   {explanation} \\
-%    {abbr}        &   {explanation} \\
+%    {word}        &   {explanation} \\
+%    {word}        &   {explanation} \\
+%    {word}        &   {explanation} \\
 %\end{tabular}
 %\end{flushleft}
 
-%\newpage
-%
-%%%%% BEGIN: FIGURES %%%%
-%\addcontentsline{toc}{chapter}{List of Figures}
-%\listoffigures
-%\noindent WIP
-%%% NOTE: Uncomment above to show figure list
-%%%%% END: FIGURES %%%%
+\newpage
+
+%%%% BEGIN: FIGURES %%%%
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+%% NOTE: Uncomment above to show figure list
+%%%% END: FIGURES %%%%
 
 
 \newpage
@@ -145,158 +144,78 @@ When preparing the dataset for processing, data must be extracted from a twice-c
 \section{World of Bugs}
 From “World of Bugs: A Platform for Automated Bug Detection in 3D Video Games”. The dataset contains labeled bug categories (e.g. missing textures, visual artifacts, black-screen) and a reproducible setup. This offers a controlled environment to benchmark different machine learning algorithms suitable for our purpose of comparing lightweight detectors optimized for F1.
 
-\chapter{Requirements Specification}
+%\chapter{Requirements Specification}
+%
+%\section{System Description}
+%The proposed lightweight video game bug detection framework would be able to process a gameplay video from play testing into a form that can be used by the bug detection system to identify unintended game behavior and classify them if present. By generating a bug report based on the bug detection system evaluation of the gameplay video, the framework would allow a quality assurance engineer to easily sort out any point of interest in a play testing session.
+%
+%\subsection{Perspective}
+%Relationship between the bug detection system and other systems outlined in the framework will be shown in Figure \ref{fig1}.
+%
+%\begin{figure}[h]
+%\begin{center}
+%\includegraphics[keepaspectratio=true,width=10cm]{figure/fig01}
+%\end{center}
+%\caption{Framework Perspective}
+%\label{fig1}
+%\end{figure}
+%
+%\subsection{Functions}
+%
+%Functions of the system are shown in Figure \ref{fig2}.
+%
+%\begin{figure}[h]
+%\begin{center}
+%\includegraphics[keepaspectratio=true,width=10cm]{figure/fig02}
+%\end{center}
+%\caption{System functions}
+%\label{fig2}
+%\end{figure}
+%
+%The functions are summarized as:
+%
+%\begin{itemize}
+%	\item Gameplay Processing: Converts game recording into appropriate format. Ensures that proceeding modules can function as intended.
+%	\item Evaluation: Checks processed game recording for bugs.
+%	\item Classification: Identify the type of bug detected. Enumerates the unintended behaviors.
+%	\item Report Summary: Creates a concise reporting for bug classification.
+%\end{itemize}
+%
+%\section{Requirements}
+%
+%\subsection{General}
+%
+%	\begin{itemize}
+%		\item[G1] The bug detection system must identify unintended behavior in video games.
+%		\item[G2] The bug detection system should summarize the report into a concise form.
+%		\item[G3] The bug detection system should be lightweight and fast.
+%	\end{itemize}
+%
+%\subsection{Gameplay Processing}
+%
+%	\begin{itemize}
+%		\item[GP1] The gameplay processing module must adjust the input into windows.
+%		\item[GP2] The gameplay processing module must enforce episode safe splits.
+%	\end{itemize}
+%
+%\subsection{Evaluation}
+%
+%	\begin{itemize}
+%		\item[R1] The evaluation module must compute the probabilistic score for each bug category.
+%		\item[R2] The evaluation module must compute the probabilistic score for existence of a bug.
+%	\end{itemize}
+%
+%\subsection{Classification}
+%
+%	\begin{itemize}
+%		\item[C1] The classification module must determine type of the bug.
+%		\item[C2] The classification module must determine existence of the bug.
+%	\end{itemize}
 
-\section{System Description}
-The proposed lightweight video game bug detection framework would be able to process a gameplay video from play testing into a form that can be used by the bug detection system to identify unintended game behavior and classify them if present. By generating a bug report based on the bug detection system evaluation of the gameplay video, the framework would allow a quality assurance engineer to easily sort out any point of interest in a play testing session.
-
-\subsection{Perspective}
-Relationship between the bug detection system and other systems outlined in the framework will be shown in Figure \ref{fig1}.
-
-\begin{figure}[h]
-\begin{center}
-\includegraphics[keepaspectratio=true,width=10cm]{figure/fig01}
-\end{center}
-\caption{Framework Perspective}
-\label{fig1}
-\end{figure}
-
-\subsection{Functions}
-
-Functions of the system are shown in Figure \ref{fig2}.
-
-\begin{figure}[h]
-\begin{center}
-\includegraphics[keepaspectratio=true,width=10cm]{figure/fig02}
-\end{center}
-\caption{System functions}
-\label{fig2}
-\end{figure}
-
-The functions are summarized as:
-
-\begin{itemize}
-	\item Gameplay Processing: Converts game recording into appropriate format. Ensures that proceeding modules can function as intended.
-	\item Evaluation: Checks processed game recording for bugs. 
-	\item Classification: Identify the type of bug detected. Enumerates the unintended behaviors.
-	\item Report Summary: Creates a concise reporting for bug classification.
-\end{itemize}
-
-\section{Requirements}
-
-\subsection{General}
-
-	\begin{itemize}
-		\item[G1] The bug detection system must identify unintended behavior in video games.
-		\item[G2] The bug detection system should summarize the report into a concise form.
-		\item[G3] The bug detection system should be lightweight and fast.
-	\end{itemize}
-
-\subsection{Gameplay Processing}
-
-	\begin{itemize}
-		\item[GP1] The gameplay processing module must adjust the input into windows.
-		\item[GP2] The gameplay processing module must enforce episode safe splits.
-	\end{itemize}
-
-\subsection{Evaluation}
-
-	\begin{itemize}
-		\item[R1] The evaluation module must compute the probabilistic score for each bug category.
-		\item[R2] The evaluation module must compute the probabilistic score for existence of a bug.
-	\end{itemize}
-	
-\subsection{Classification}
-
-	\begin{itemize}
-		\item[C1] The classification module must determine type of the bug.
-		\item[C2] The classification module must determine existence of the bug.
-	\end{itemize}
-
-%\chapter{Design Specification}
-%Describes how the features will work in your system. The design specification should include both 'what' and 'why'. That is, what is the design and why did you choose to design it that way. The 'why' part is also called rationale or justification, and is especially important when describing key parts of your system: “A key feature of our game is the manner in which points accrue when a player kills an opponent. Points are gained/lost according to the algorithm below ... . The reason we choose this approach is ... .”.
-%
-%
-%\section{System Architecture}
-%A high-level view of your system design. Similar to the ``System Description" section of the Requirements Specification, but in more detail and focusing on how the system works, not what it will do. You may include a block diagram showing the system components/modules and describe each briefly.
-%
-%
-%\section{Detailed Design}
-%A low-level view of your system design.
-%
-%For each of the components identified in the System Architecture, give details of how they will be built. You may use different notation for the design, e.g. UML, block diagrams, pseudocode, message sequence charts, flow charts, hardware designs.
-%
-%
-%
-%\chapter{System Manual}
-%
-%Explanation of how the system was implemented and tested.
-%
-%
-%\section{Installation and Usage}
-%
-%
-%Assume students in next years senior project need to install your system on a new computer. The Installation section should list the steps to complete the installation. You do not need to give detailed steps of installing other peoples software (e.g. how to install MySQL server), only your own software/hardware. You should refer to specific files/directories in your electronic source code submission. For example:
-%
-%\begin{enumerate}
-%	\item Install MySQL database server and Apache web server
-%	\item Import the database src/db/maindata.sql into MySQL
-%	\item Edit the file src/www/config.php to include appropriate database and password
-%	\item Copy all files from src/www/ into the web server base directory
-%	\item Access the website at http://example.com/courseeval/
-%	\item Login as ``admin" with password ``123456" and select a new password
-%\end{enumerate}
-%
-%You should also explain important or non-obvious ways in using the system. Note that this is NOT a User Manual or help section: it does not have to cover all steps in using the system. For example, if you develop a website you do NOT need to explain the obvious features (such as login, search, sorting data, editing in forms). Instead explain only the non-obvious features. For example if you have a search feature on your website, and have included your own special query syntax, then explain that syntax.
-%
-%If you have developed standalone software and/or hardware, you should explain how to start it. For example if your software is run on the command line, then give the syntax and main command line options for using it.
-%
-%Do NOT include screen-shots (unless very useful in explaining non-obvious features).
-%
-%\section{Implementation Overview}
-%
-%A brief description of implementation-specific issues with your system. In other words, describe important aspects of the system that someone needs to understand the implementation, that are not already described in the Design Specification (do not repeat what is already in the Design Specification). You may start with a diagram or description that relates the architecture design with the source code that you developed. For example: ``The user login module is implemented in the file login.php, while the statistics processing module is in the set of files starting with stat\_."
-%
-%An important part of this section is a list of the software/hardware components that you used, including versions. For example:
-%
-%``Our website made use of the following software:
-%
-%MySQL server version 5.5
-%
-%Apache Web server version 2.4.1
-%
-%Ubuntu Linux 14.04 LTS operating system"
-%
-%This Implementation Overview is valuable for students in subsequent years that may need to view, understand and modify your code.
-%
-%Do not include complete source code as that is submitted electronically. However you may refer to source code, either as a files or in source code snippets. In general, you want to put those snippets in the Appendices.
-%
-%\section{Feature List}
-%
-%In your Requirements Specification you identified what your system should do. Considering those requirements, you must summarise the 8 key features that you \textit{actually} deliver in your system and give the status of each feature: complete ($>$ 80\%), partial (40–80\%) or in the initial stages ($<$ 40\%) like in the following. It is up to you to decide how to divide your system/project into features. Choosing features that are too simple may result in penalties for the project. For some groups the feature list may be the same or similar to the components or requirements from the Requirements/Design Spec. For other groups they may be different.
-%
-%
-%\begin{enumerate}
-%	\item Combat System: Player can combat with either players or monsters.. (with physicals attack or magic attack) 
-%
-%Feature status:   [ ]Complete\hspace*{1cm}     [ ]Partial\hspace*{1cm}    [ ]Initial
-%
-%
-%	\item Multi-player: Player can play the game with another players via the internet.
-%	
-%	
-%Feature status:   [ ]Complete\hspace*{1cm}     [ ]Partial\hspace*{1cm}    [ ]Initial
-%
-%	\item Feature: short description of the feature
-%	
-%	
-%Feature status:   [ ]Complete\hspace*{1cm}     [ ]Partial\hspace*{1cm}    [ ]Initial
-%
-%	\item .....
-%	
-%
-%\end{enumerate}
-%
+\chapter{Experiment}
+\section{Experiment Setup}
+    \subsection{Data Visualization}
+    \subcaption{}
 %\section{Test Results}
 %A description of how you tested your system, especially the completed features,  and what results were obtained. Consider the online course evaluation example. The website may be tested at different levels, including by potential users. Testing using fake data sets may be performed to check that the statistic calculations are correct. The data sets used should be described in the Test Results section. Testing by different users (students, admin, lecturer) may be performed to check that the features/workflow is as required. The number of users and how they tested should be described in the Test Results section.
 %
