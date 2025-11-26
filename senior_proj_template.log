@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.9.6)  26 NOV 2025 13:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.9.6)  26 NOV 2025 13:56
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -477,37 +477,31 @@ Chapter 2.
 
 ]
 Chapter 3.
-
-/home/ian/IdeaProjects/projdev400-tex-git/senior_proj_template.tex:218: Package
- subcaption Error: \subcaption outside float.
-
-See the subcaption package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.218     \subcaption
-                     {}
-If you do not understand this error, please take a closer look
-at the documentation of the `subcaption' package, especially the
-section about errors.
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
 [5
 
+]
+Chapter 4.
+[6
+
 ] (/home/ian/IdeaProjects/projdev400-tex-git/senior_proj_template.aux)
-Package rerunfilecheck Info: File `senior_proj_template.out' has not changed.
-(rerunfilecheck)             Checksum: 186DD24675E89EA69A52215B20AF440C;1631.
+
+Package rerunfilecheck Warning: File `senior_proj_template.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `senior_proj_template.out':
+(rerunfilecheck)             Before: 862758C9BE5E69BE64D4A19ED891630D;1868
+(rerunfilecheck)             After:  15381B84CCFD93C509DE007777246948;1975.
  )
 (\end occurred inside a group at level 1)
 
 ### semi simple group (level 1) entered at line 47 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 12161 strings out of 480247
- 195200 string characters out of 5896107
- 481907 words of memory out of 5000000
- 29934 multiletter control sequences out of 15000+600000
+ 12167 strings out of 480247
+ 195266 string characters out of 5896107
+ 481942 words of memory out of 5000000
+ 29936 multiletter control sequences out of 15000+600000
  485256 words of font info for 57 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  67i,5n,77p,958b,448s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -515,10 +509,10 @@ Here is how much of TeX's memory you used:
 r/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive
 /texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
 Output written on /home/ian/IdeaProjects/projdev400-tex-git/senior_proj_templat
-e.pdf (9 pages, 44681 bytes).
+e.pdf (10 pages, 45513 bytes).
 PDF statistics:
- 133 PDF objects out of 1000 (max. 8388607)
- 116 compressed objects within 2 object streams
- 23 named destinations out of 1000 (max. 500000)
- 113 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 149 PDF objects out of 1000 (max. 8388607)
+ 131 compressed objects within 2 object streams
+ 27 named destinations out of 1000 (max. 500000)
+ 129 words of extra memory for PDF output out of 10000 (max. 10000000)
 
