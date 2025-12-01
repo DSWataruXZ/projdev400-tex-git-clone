@@ -74,6 +74,7 @@ And to the readers of this document, we also offer our thanks to you for taking 
     {CNN} & {Convolutional Neural Network} \\
     {LSTM} & {Long Short-Term Memory} \\
     {WOB} & {World of Bugs} \\
+    {EDA} & {Exploratory Data Analysis} \\
     \end{tabular}
 \end{flushleft}
 \vspace{0.5cm}
@@ -307,7 +308,7 @@ The purpose of this experiment is to assess the efficacy of the different CNN mo
 \subsubsection{Hypothesis}
 By keeping the data pipeline and training configuration identical across different CNN architectures, including the data manifest, sampling strategy, and data augmentations. Any differences in accuracy or F1-score should mainly reflect the capacity and inductive biases of the underlying backbone networks (ResNet50, EfficientNet-B0, and MobileNetV3-Small). Thus, we expect that larger backbone of ResNet50 may achieve slightly higher performance.
 \subsubsection{Setup}
-The experiment uses the WOB dataset the with the 179 gameplay episodes separated into 119 for training, 29 for validation, and 31 for testing the model. The same ratio of episode is maintained for every classification. With each episode seperated into ten-frame-windows before being fed to the model, the amount of windows-per-episode depends on the length of the episode measured in frames.
+The experiment uses the WOB dataset with 179 gameplay episodes separated into 119 for training, 29 for validation, and 31 for testing the model. The same ratio of episode is maintained for every classification. With each episode separated into ten-frame-windows before being fed to the model, the amount of windows-per-episode depends on the length of the episode measured in frames.
 
 The CNN models used are ResNet50, EfficientNet-B0, and MobileNetV3-Small all of which are derived from ImageNet-pretrained backbones with new 11-class heads. These models will be fine-tuned on WOB dataset for 10 epochs. All share identical configurations: 1-epoch backbone frozen, then unfrozen weights training. The models will be evaluated at 5 and 10 epochs.
 \subsubsection{Result}
@@ -441,7 +442,7 @@ The CNN models used are ResNet50, EfficientNet-B0, and MobileNetV3-Small all of 
 \end{table}
 All three models achieved similar performance on the 11-class bug classification task, consistent with the hypothesis that identical data pipelines and training configurations will result in comparable performance across architectures. The larger backbone ResNet50 performs slightly better (22.7\% accuracy at epoch 10), followed by EfficientNet-B0 (21.8\%) and MobileNetV3-Small (20.0\%).
 
-The most reliably detected bug is ScreenTear, followed by BlackScreen, and TextureMissing. The difficulty in identifying the Normal class and the fact that no model exceeds F1 of 0.50 on any class imply that the task itself is challenging for supervised CNNs, rather than architecture being unsuitable. This supports the hypothesis that performance differences stem from backbone capacity and inductive biases.
+The most reliably detected bug is ScreenTear, followed by BlackScreen, and TextureMissing. The difficulty in identifying the Normal class and the fact that no model exceeds an F1 score of 0.5 on any class implies that the task itself is challenging for supervised CNNs, rather than architecture being unsuitable. This supports the hypothesis that performance differences stem from backbone capacity and inductive biases.
 
 \chapter{Conclusion \& Suggestion}
 \section{Conclusion}
