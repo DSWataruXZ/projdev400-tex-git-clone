@@ -30,7 +30,7 @@ Submitted to \\[1cm]
 School of Information, Computer and Communication Technology \\
 Sirindhorn International Institute of Technology \\
 Thammasat University \\[2cm]
-September 2025 \\[2cm]
+December 2025 \\[2cm]
 by \\[1cm]
 Chakkapat Garunngampun   6522790060 \\
 Kritsakorn Boonkosoom   6422782365\\
@@ -51,41 +51,42 @@ Advisor: Dr Sanggyu Nam
 Video game development has become easier and more streamlined over the years, but despite the improvements in programming workflows and game engines, many projects still experience issues with undetected software bugs late in its development cycle due to play testing for quality assurance being a major bottleneck, either due to time or cost constraints. This paper would propose a possible solution to this problem in the form of a framework for a lightweight system that utilizes machine learning models to visually detect software bugs in video games, this would allow for an enhanced workflow and reduced costs in the play testing phase for game development.
 
 
-%\newpage
-%
-%\chapter*{Acknowledgements} 
-%\addcontentsline{toc}{chapter}{Acknowledgments} 
-%
-%WIP
+\newpage
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+WIP
 
 \newpage
-%%%% BEGIN: TABLE OF CONTENT %%%%
 \addcontentsline{toc}{chapter}{Contents} 
 \tableofcontents
-%%%% END: TABLE OF CONTENT %%%%
-
-%\newpage
-%\chapter*{Abbreviations & Definitions}
-%\addcontentsline{toc}{chapter}{Abbreviations & Definitions}
-%
-%\vspace{0.5cm}
-%
-%\noindent WIP
-%\vspace{0.5cm}
-%\begin{flushleft}
-%\begin{tabular}[hbtp]{ll}
-%    {word}        &   {explanation} \\
-%    {word}        &   {explanation} \\
-%    {word}        &   {explanation} \\
-%\end{tabular}
-%\end{flushleft}
 
 \newpage
-%%%% BEGIN: FIGURES %%%%
-\addcontentsline{toc}{chapter}{List of Figures}
-\listoffigures
-%% NOTE: Uncomment above to show figure list
-%%%% END: FIGURES %%%%
+\chapter*{Abbreviations \& Definitions}
+\addcontentsline{toc}{chapter}{Abbreviations \& Definitions}
+
+\vspace{0.5cm}
+\begin{flushleft}
+    \begin{tabular}[hbtp]{ll}
+    {QA} & {Quality Assurance} \\
+    {CNN} & {Convolutional Neural Network} \\
+    {LSTM} & {Long Short-Term Memory} \\
+    {abbr} & {explanation} \\
+    {abbr} & {explanation} \\
+    \end{tabular}
+\end{flushleft}
+\vspace{0.5cm}
+\begin{flushleft}
+\begin{tabular}[hbtp]{ll}
+    {word} & {explanation} \\
+    \multirow{word} & {explanation} \\
+    & {explanation} \\
+    {word} & {explanation} \\
+\end{tabular}
+\end{flushleft}
+
+%\newpage
+%\addcontentsline{toc}{chapter}{List of Figures}
+%\listoffigures
 
 \newpage
 \addcontentsline{toc}{chapter}{List of Tables}
@@ -96,9 +97,6 @@ Video game development has become easier and more streamlined over the years, bu
 \pagenumbering{arabic}
 \setcounter{chapter}{0}
 \setcounter{section}{0}
-
-%%%% BEGIN: CHAPTER 1: INTRODUCTION %%%%
-%\input{5-introduction}
 
 \chapter{Project Concept}
 
@@ -143,6 +141,10 @@ When using a neural network to detect perceptual bugs based on abstract concepts
 \section{World of Bugs}
 \label{sec:WOB}
 From “World of Bugs: A Platform for Automated Bug Detection in 3D Video Games”. The dataset contains labeled bug categories (e.g. missing textures, visual artifacts, black-screen) and a reproducible setup. This offers a controlled environment to benchmark different machine learning algorithms suitable for our purpose of comparing lightweight detectors optimized for F1.
+
+\section{Two-Stage Training Strategy}
+\label{sec:twostage}
+From “Detecting Corruption in Real Video Game Graphics using Deep Convolutional Neural Networks”. Gracía Ling et al. used synthetic data generation as an effective method for training glitch detection models, leveraging the ability of game engines to produce unlimited labeled data.The authors also found that lightweight models such as ShuffleNetV2 outperformed deeper networks like ResNet50. They observed that increased network complexity did not yield significant performance gains. Our work follows a similar synthetic data approach using World-of-Bugs dataset, synthetic dataset with simple geometric scenes, and extends the investigation of lightweight models by comparing EfficientNetB0 and MobileNetV3-Small alongside ResNet50. Much research in deep learning prioritizes maximizing raw performance with increasingly large models, our focus on efficient models shows deployment concern such as accessibility on resource-constrained hardware.
 
 %\chapter{Requirements Specification}
 %
@@ -309,7 +311,7 @@ By keeping the data pipeline and training configuration identical across differe
 \subsubsection{Result}
 
 
-\chapter{Conclusion {\&} Suggestion}
+\chapter{Conclusion \& Suggestion}
 \section{Conclusion}
 \label{sec:conclusion}
 This project presented a lightweight machine learning framework for visual bug detection in video games and evaluated multiple models under both unsupervised anomaly detection and supervised classification settings. The experiment results demonstrate that ResNet50 consistently achieved the highest performance across all cases, outperforming EfficientNet-B0 and MobileNetV3-Small in overall accuracy, macro-F1, and weighted-F1. In the unsupervised setting, ResNet50 produced the most reliable anomaly scores, showing strong feature extraction even without labeled data. In the supervised experiments, ResNet50 also delivered the strongest results, indicating that deeper residual networks can learn clearer and more stable features for this task while still running efficiently.

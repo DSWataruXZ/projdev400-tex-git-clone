@@ -1,7 +1,8 @@
 \contentsline {chapter}{Abstract}{i}{chapter*.1}%
-\contentsline {chapter}{Contents}{ii}{chapter*.1}%
-\contentsline {chapter}{List of Figures}{iii}{chapter*.2}%
-\contentsline {chapter}{List of Tables}{iv}{chapter*.3}%
+\contentsline {chapter}{Acknowledgments}{ii}{chapter*.2}%
+\contentsline {chapter}{Contents}{iii}{chapter*.2}%
+\contentsline {chapter}{Abbreviations \& Definitions}{iv}{chapter*.4}%
+\contentsline {chapter}{List of Tables}{v}{chapter*.4}%
 \contentsline {chapter}{\numberline {1}Project Concept}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Summary}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Motivation}{1}{section.1.2}%
@@ -10,22 +11,23 @@
 \contentsline {section}{\numberline {1.5}Main Challenges}{3}{section.1.5}%
 \contentsline {chapter}{\numberline {2}Related Work}{4}{chapter.2}%
 \contentsline {section}{\numberline {2.1}World of Bugs}{4}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Two-Stage Training Strategy}{4}{section.2.2}%
 \contentsline {chapter}{\numberline {3}Experiment}{5}{chapter.3}%
 \contentsline {section}{\numberline {3.1}EDA}{5}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Unsupervised Anomaly Detection Experiments}{5}{section.3.2}%
 \contentsline {subsection}{\numberline {3.2.1}Experiment 1}{5}{subsection.3.2.1}%
-\contentsline {subsubsection}{Hypothesis}{5}{section*.5}%
-\contentsline {subsubsection}{Setup}{6}{section*.6}%
-\contentsline {subsubsection}{Result}{6}{section*.7}%
+\contentsline {subsubsection}{Hypothesis}{5}{section*.6}%
+\contentsline {subsubsection}{Setup}{6}{section*.7}%
+\contentsline {subsubsection}{Result}{6}{section*.8}%
 \contentsline {subsection}{\numberline {3.2.2}Experiment 2}{6}{subsection.3.2.2}%
-\contentsline {subsubsection}{Hypothesis}{6}{section*.10}%
-\contentsline {subsubsection}{Setup}{6}{section*.11}%
-\contentsline {subsubsection}{Result}{7}{section*.12}%
+\contentsline {subsubsection}{Hypothesis}{6}{section*.11}%
+\contentsline {subsubsection}{Setup}{6}{section*.12}%
+\contentsline {subsubsection}{Result}{7}{section*.13}%
 \contentsline {section}{\numberline {3.3}Supervised Classification Experiment}{8}{section.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}Experiment 3}{8}{subsection.3.3.1}%
-\contentsline {subsubsection}{Hypothesis}{8}{section*.15}%
-\contentsline {subsubsection}{Setup}{8}{section*.16}%
-\contentsline {subsubsection}{Result}{8}{section*.17}%
-\contentsline {chapter}{\numberline {4}Conclusion {\&} Suggestion}{9}{chapter.4}%
+\contentsline {subsubsection}{Hypothesis}{8}{section*.16}%
+\contentsline {subsubsection}{Setup}{8}{section*.17}%
+\contentsline {subsubsection}{Result}{8}{section*.18}%
+\contentsline {chapter}{\numberline {4}Conclusion \& Suggestion}{9}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Conclusion}{9}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Suggestion}{9}{section.4.2}%
