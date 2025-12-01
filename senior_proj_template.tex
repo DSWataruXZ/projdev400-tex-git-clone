@@ -217,41 +217,73 @@ From “World of Bugs: A Platform for Automated Bug Detection in 3D Video Games�
 %	\end{itemize}
 
 \chapter{Experiment}
-\section{Data Pre-processing}
+\section{EDA}
+The dataset used in this project; World-of-Bugs is separated into 11 classes in total, 1 normal and 10 bugs. The bug classifications are: BlackScreen, BoundaryHole, CameraClipping, GeometryClipping, GeometryCorruption, ScreenTear, TextureCorruption, TextureMissing, ZClipping, and ZFighting. The dataset consists of 179 short gameplay episodes, where each episode is a sequence of frames with an 84 by 84 pixel resolution and 3 color channels. An episode length can be measured in frames, each episode containing roughly 4,960 frames on average, with an exeption on BoundaryHole class which averages at 1,295 frames, this is compensated by BoundaryHole class occupying more episode count than other bug classes.
 
+Overall an EDA of the dataset shows that, One; normal class episodes are most numerous, Two; BoundaryHole class episodes contains the most varied lengths, and Three; bug classes often overlap normal classes in basic brightness statistic.
 \section{Unsupervised Anomaly Detection Experiments}
 The purpose of these experiments is to assess the efficacy of pre-trained models when given identical evaluation thresholds and dataset.
 \subsection{Experiment 1}
 \subsubsection{Hypothesis}
-
+Different CNN backbones will produce differing levels of performance, where the ResNet50 model would be the most accurate model due to its size compared to MobileNetV3-Small.
 \subsubsection{Setup}
-
+For both MobileNetV3-Small and ResNet50, only the last frame of each episode is used for evaluation. The frame is converted into three channels, resized to 224 by 224 pixels, and normalized. The models are used only to extract features. A Gaussian model is then fitted on features from the normal training clips to represent the distribution of normal gameplay. During testing, each clip receives a Mahalanobis distance score that shows how different it is from the normal distribution. A threshold is taken from the ninety ninth percentile of validation normal scores, and any episode above this threshold is labeled as bug.
 \subsubsection{Result}
 \begin{table}[h!]
     \begin{center}
-        \caption{TableName}
-    \begin{tabular}{l|c|c}
-        \textbf{Val1} & \textbf{Val2} & \textbf{Val3}\\
+        \caption{Normal}
+    \begin{tabular}{l|c|c|c}
+        \textbf{Model} & \textbf{Precision} & \textbf{Recall} & \textbf{F1}\\
         \hline
-        1 & 10 & 100\\
-        2 & 20 & 200\\
+        MobileNetV3-Small & 0.499 & 0.523 & 0.511\\
+        ResNet50 & 0.572 & 0.616 & 0.593\\
     \end{tabular}
     \end{center}
 \end{table}
-
+\begin{table}[h!]
+    \begin{center}
+        \caption{Bug}
+        \begin{tabular}{l|c|c|c}
+            \textbf{Model} & \textbf{Precision} & \textbf{Recall} & \textbf{F1}\\
+            \hline
+            MobileNetV3-Small & 0.499 & 0.475 & 0.487\\
+            ResNet50 & 0.584 & 0.540 & 0.561\\
+        \end{tabular}
+    \end{center}
+\end{table}
+For both normal and bug identification, the ResNet50 model consistently outperforms the MobileNetV3-Small model.
 \subsection{Experiment 2}
 \subsubsection{Hypothesis}
-
+Replacing the sequence-only LSTM baseline with frozen ImageNet-pretrained CNN feature extractors (MobileNetV3-Small, ResNet50, EfficientNet-B0) and a Gaussian anomaly scorer, while keeping the same 10-frame grayscale windows, 2x downsampling, and high-percentile thresholds from validation normals, it should increase recall and F1 without eroding the high precision.
 \subsubsection{Setup}
+The experiment uses grayscale World-of-Bugs video data, which we split into overlapping sequences (“windows”) of 10 consecutive frames with stride 1 and store as “.npz” shards with shape “(K, 10, H, !, 1)” under dataset splits, where K is the number of windows, H and W are the frame height and width, and the last dimension is the single grayscale channel.
 
+The LSTM baseline is a simple sequence model with one recurrent layer and a hidden size of 256. It is trained only on “train{\_}normal{\_}small” for 12 epochs to predict the next frame from the past, using mean squared error (MSE) as the loss function, so the network learns typical normal temporal dynamics and is never shown bug windows during training. At evaluation time, the LSTM is used as a reconstruction or prediction model: for each window it outputs a prediction, we compute a per-window MSE between the prediction and the actual frame, and we use this reconstruction error as an anomaly score, under the assumption that windows that are much harder to predict (higher error) are more likely to be anomalous.
+
+The CNN variants such as MobileNetV3-Small, ResNet50, and EfficientNet-B0 follow a different approach. We use ImageNet-pretrained versions of these architectures as fixed feature extractors, meaning we freeze all their weights (no further training on World-of-Bugs) and remove their final classification neural layers. In practice, we replace the classifier heads with either a global average pooling (GAP) layer or an identity head that directly outputs the final feature vector; for each frame in the 10-frame window, the backbone produces a feature vector (for example, 2048-D for ResNet50), and we then average these per-frame feature vectors across the 10 frames to obtain a single feature vector that summarizes the whole window. We then treat these feature vectors from the normal training set as examples of normal behavior. For any new window, we compute its feature vector, measure its Mahalanobis distance, and use this value to determine anomaly.
 \subsubsection{Result}
-
+\begin{table}[h!]
+    \begin{center}
+        \caption{F1 by Classifcation by Model}
+        \begin{tabular}{l|c|c|c|c}
+            \textbf{Class/Model} & \textbf{LSTM(99P)} & \textbf{MobileNetV3-Small} & \textbf{ResNet50} & \textbf{EfficientNet-B0}\\
+            \hline
+            BlackScreen & 0.682 & 0.602 & 0.679 & 0.657\\
+            BoundaryHole & 0.050 & 0.129 & 0.122 & 0.127\\
+            CameraClipping & 0.053 & 0.129 & 0.019 & 0.031\\
+            GeometryClipping & 0.026 & 0.018 & 0.013 & 0.023\\
+            GeometryCorruption & 0.133 & 0.023 & 0.053 & 0.312\\
+            ScreenTear & 0.038 & 0.023 & 0.053 & 0.021\\
+            TextureCorruption & 0.034 & 0.116 & 0.151 & 0.097\\
+        \end{tabular}
+    \end{center}
+\end{table}
 
 \section{Supervised Classification Experiment}
 The purpose of this experiment is to assess the efficacy of the different CNN models in classifying types of gameplay videos given identical training label, evaluation splits, and dataset.
 \subsection{Experiment 3}
 \subsubsection{Hypothesis}
-
+By keeping the data pipeline and training configuration identical across different CNN architectures, including the data manifest, sampling strategy, and data augmentations. Any differences in accuracy or F1-score should mainly reflect the capacity and inductive biases of the underlying backbone networks (ResNet50, EfficientNet-B0, and MobileNetV3-Small). Thus, we expect that larger backbone of ResNet50 may achieve slightly higher performance.
 \subsubsection{Setup}
 
 \subsubsection{Result}
