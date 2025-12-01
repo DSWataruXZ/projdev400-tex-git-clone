@@ -53,7 +53,7 @@ Video game development has become easier and more streamlined over the years, bu
 \newpage
 \chapter*{Acknowledgements}
 \addcontentsline{toc}{chapter}{Acknowledgments}
-This project was the culmination of the work of all of our team members for the past few months, through a good amount of research, experiments, and multiple revisions. All of this work would have been impossible without the support of our project advisor who offered a great deal of help with presentation planning and experiment revisions, for that we offer our most sincerest gratitudes.
+This project was the culmination of the work of all of our team members for the past few months, through a good amount of research, experiments, and multiple revisions. All of this work would have been impossible without the support of our project advisor who offered a great deal of help with presentation planning and experiment revisions, for that we offer our sincerest gratitude.
 
 We would like to offer thanks to the other professors and advisors that offered great advice for our project, and to our peers for their support during the duration of the project.
 
@@ -79,7 +79,7 @@ And to the readers of this document, we also offer our thanks to you for taking 
 \vspace{0.5cm}
 What is a Video Game Bug?
 
-It is any output or behaviour from the game that does not match with what the developers' vision for how the game should function, this should primarily be caused by the system itself, such as graphical or physics engine issues (e.g.\ collision missing, broken material/surface rendering), and not unintended player baheviour such as usage of cheats or software that may modify game data.
+It is any output or behaviour from the game that does not match with what the developers' vision for how the game should function, this should primarily be caused by the system itself, such as graphical or physics engine issues (e.g.\ collision missing, broken material/surface rendering), and not unintended player behaviour such as usage of cheats or software that may modify game data.
 
 %\newpage
 %\addcontentsline{toc}{chapter}{List of Figures}
@@ -214,7 +214,7 @@ From “Detecting Corruption in Real Video Game Graphics using Deep Convolutiona
 \chapter{Experiment}
 \section{EDA}
 \label{sec:EDA}
-The dataset used in this project; World-of-Bugs is separated into 11 classes in total, 1 normal and 10 bugs. The bug classifications are: BlackScreen, BoundaryHole, CameraClipping, GeometryClipping, GeometryCorruption, ScreenTear, TextureCorruption, TextureMissing, ZClipping, and ZFighting. The dataset consists of 179 short gameplay episodes, where each episode is a sequence of frames with an 84 by 84 pixel resolution and 3 color channels. An episode length can be measured in frames, each episode containing roughly 4,960 frames on average, with an exeption on BoundaryHole class which averages at 1,295 frames, this is compensated by BoundaryHole class occupying more episode count than other bug classes.
+The dataset used in this project; World-of-Bugs is separated into 11 classes in total, 1 normal and 10 bugs. The bug classifications are: BlackScreen, BoundaryHole, CameraClipping, GeometryClipping, GeometryCorruption, ScreenTear, TextureCorruption, TextureMissing, ZClipping, and ZFighting. The dataset consists of 179 short gameplay episodes, where each episode is a sequence of frames with an 84 by 84 pixel resolution and 3 color channels. An episode length can be measured in frames, each episode containing roughly 4,960 frames on average, with an exception on BoundaryHole class which averages at 1,295 frames, this is compensated by BoundaryHole class occupying more episode count than other bug classes.
 
 Overall an EDA of the dataset shows that, One; normal class episodes are most numerous, Two; BoundaryHole class episodes contains the most varied lengths, and Three; bug classes often overlap normal classes in basic brightness statistic.
 \section{Unsupervised Anomaly Detection Experiments}
