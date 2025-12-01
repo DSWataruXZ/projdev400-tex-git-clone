@@ -50,11 +50,14 @@ Advisor: Dr Sanggyu Nam
 \addcontentsline{toc}{chapter}{Abstract}
 Video game development has become easier and more streamlined over the years, but despite the improvements in programming workflows and game engines, many projects still experience issues with undetected software bugs late in its development cycle due to play testing for quality assurance being a major bottleneck, either due to time or cost constraints. This paper would propose a possible solution to this problem in the form of a framework for a lightweight system that utilizes machine learning models to visually detect software bugs in video games, this would allow for an enhanced workflow and reduced costs in the play testing phase for game development.
 
-
 \newpage
 \chapter*{Acknowledgements}
 \addcontentsline{toc}{chapter}{Acknowledgments}
-WIP
+This project was the culmination of the work of all of our team members for the past few months, through a good amount of research, experiments, and multiple revisions. All of this work would have been impossible without the support of our project advisor who offered a great deal of help with presentation planning and experiment revisions, for that we offer our most sincerest gratitudes.
+
+We would like to offer thanks to the other professors and advisors that offered great advice for our project, and to our peers for their support during the duration of the project.
+
+And to the readers of this document, we also offer our thanks to you for taking your time to read this document, and we hope that you find the information given here satisfactory.
 
 \newpage
 \addcontentsline{toc}{chapter}{Contents} 
@@ -70,19 +73,13 @@ WIP
     {QA} & {Quality Assurance} \\
     {CNN} & {Convolutional Neural Network} \\
     {LSTM} & {Long Short-Term Memory} \\
-    {abbr} & {explanation} \\
-    {abbr} & {explanation} \\
+    {WOB} & {World of Bugs} \\
     \end{tabular}
 \end{flushleft}
 \vspace{0.5cm}
-\begin{flushleft}
-\begin{tabular}[hbtp]{ll}
-    {word} & {explanation} \\
-    \multirow{word} & {explanation} \\
-    & {explanation} \\
-    {word} & {explanation} \\
-\end{tabular}
-\end{flushleft}
+What is a Video Game Bug?
+
+It is any output or behaviour from the game that does not match with what the developers' vision for how the game should function, this should primarily be caused by the system itself, such as graphical or physics engine issues (e.g.\ collision missing, broken material/surface rendering), and not unintended player baheviour such as usage of cheats or software that may modify game data.
 
 %\newpage
 %\addcontentsline{toc}{chapter}{List of Figures}
@@ -260,7 +257,7 @@ For both normal and bug identification, the ResNet50 model consistently outperfo
 \subsubsection{Hypothesis}
 Replacing the sequence-only LSTM baseline with frozen ImageNet-pretrained CNN feature extractors (MobileNetV3-Small, ResNet50, EfficientNet-B0) and a Gaussian anomaly scorer, while keeping the same 10-frame grayscale windows, 2x downsampling, and high-percentile thresholds from validation normals, it should increase recall and F1 without eroding the high precision.
 \subsubsection{Setup}
-The experiment uses grayscale World-of-Bugs video data, which we split into overlapping sequences (“windows”) of 10 consecutive frames with stride 1 and store as “.npz” shards with shape “(K, 10, H, !, 1)” under dataset splits, where K is the number of windows, H and W are the frame height and width, and the last dimension is the single grayscale channel.
+The experiment uses grayscale World-of-Bugs video data, which we split into overlapping sequences (“windows”) of 10 consecutive frames with stride 1 and store as “.npz” shards with shape “(K, 10, H, W, 1)” under dataset splits, where K is the number of windows, H and W are the frame height and width, and the last dimension is the single grayscale channel.
 
 The LSTM baseline is a simple sequence model with one recurrent layer and a hidden size of 256. It is trained only on “train{\_}normal{\_}small” for 12 epochs to predict the next frame from the past, using mean squared error (MSE) as the loss function, so the network learns typical normal temporal dynamics and is never shown bug windows during training. At evaluation time, the LSTM is used as a reconstruction or prediction model: for each window it outputs a prediction, we compute a per-window MSE between the prediction and the actual frame, and we use this reconstruction error as an anomaly score, under the assumption that windows that are much harder to predict (higher error) are more likely to be anomalous.
 
@@ -279,6 +276,9 @@ The CNN variants such as MobileNetV3-Small, ResNet50, and EfficientNet-B0 follow
             GeometryCorruption & 0.133 & 0.023 & 0.053 & 0.312\\
             ScreenTear & 0.038 & 0.023 & 0.053 & 0.021\\
             TextureCorruption & 0.034 & 0.116 & 0.151 & 0.097\\
+            TextureMissing & 0.041 & 0.098 & 0.087 & 0.064\\
+            ZClipping & 0.014 & 0.025 & 0.031 & 0.022\\
+            ZFighting & 0.041 & 0.086 & 0.089 & 0.073\\
         \end{tabular}
     \end{center}
     \label{tab:table3}
@@ -307,9 +307,141 @@ The purpose of this experiment is to assess the efficacy of the different CNN mo
 \subsubsection{Hypothesis}
 By keeping the data pipeline and training configuration identical across different CNN architectures, including the data manifest, sampling strategy, and data augmentations. Any differences in accuracy or F1-score should mainly reflect the capacity and inductive biases of the underlying backbone networks (ResNet50, EfficientNet-B0, and MobileNetV3-Small). Thus, we expect that larger backbone of ResNet50 may achieve slightly higher performance.
 \subsubsection{Setup}
+The experiment uses the WOB dataset the with the 179 gameplay episodes separated into 119 for training, 29 for validation, and 31 for testing the model. The same ratio of episode is maintained for every classification. With each episode seperated into ten-frame-windows before being fed to the model, the amount of windows-per-episode depends on the length of the episode measured in frames.
 
+The CNN models used are ResNet50, EfficientNet-B0, and MobileNetV3-Small all of which are derived from ImageNet-pretrained backbones with new 11-class heads. These models will be fine-tuned on WOB dataset for 10 epochs. All share identical configurations: 1-epoch backbone frozen, then unfrozen weights training. The models will be evaluated at 5 and 10 epochs.
 \subsubsection{Result}
+\begin{table}[h!]
+    \begin{center}
+        \caption{ResNet50 5 Epoch.}
+        \begin{tabular}{l|c|c|c|c}
+            \textbf{Classification} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Support}\\
+            \hline
+            BlackScreen & 0.434 & 0.288 & 0.346 & 3,080\\
+            BoundaryHole & 0.132 & 0.068 & 0.090 & 3,369\\
+            CameraClipping & 0.237 & 0.268 & 0.252 & 2,796\\
+            GeometryClipping & 0.119 & 0.193 & 0.147 & 2,976\\
+            GeometryCorruption & 0.268 & 0.291 & 0.279 & 2,976\\
+            Normal & 0.156 & 0.164 & 0.160 & 4,464\\
+            ScreenTear & 0.532 & 0.390 & 0.450 & 3,184\\
+            TextureCorruption & 0.125 & 0.164 & 0.142 & 2,976\\
+            TextureMissing & 0.402 & 0.280 & 0.330 & 3,080\\
+            ZClipping & 0.127 & 0.138 & 0.132 & 3,080\\
+            ZFighting & 0.189 & 0.224 & 0.205 & 2,872\\
+        \end{tabular}
+    \end{center}
+    \label{tab:table5}
+\end{table}
+\begin{table}[h!]
+    \begin{center}
+        \caption{ResNet50 10 Epoch.}
+        \begin{tabular}{l|c|c|c|c}
+            \textbf{Classification} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Support}\\
+            \hline
+            BlackScreen & 0.282 & 0.331 & 0.305 & 3,080\\
+            BoundaryHole & 0.142 & 0.107 & 0.122 & 3,369\\
+            CameraClipping & 0.255 & 0.266 & 0.260 & 2,796\\
+            GeometryClipping & 0.131 & 0.174 & 0.149 & 2,976\\
+            GeometryCorruption & 0.309 & 0.272 & 0.289 & 2,976\\
+            Normal & 0.161 & 0.192 & 0.175 & 4,464\\
+            ScreenTear & 0.495 & 0.410 & 0.449 & 3,184\\
+            TextureCorruption & 0.135 & 0.138 & 0.136 & 2,976\\
+            TextureMissing & 0.334 & 0.304 & 0.318 & 3,080\\
+            ZClipping & 0.140 & 0.120 & 0.129 & 3,080\\
+            ZFighting & 0.211 & 0.202 & 0.206 & 2,872\\
+        \end{tabular}
+    \end{center}
+    \label{tab:table6}
+\end{table}
+\newpage
+\begin{table}[h!]
+    \begin{center}
+        \caption{EfficientNet-B0 5 Epoch.}
+        \begin{tabular}{l|c|c|c|c}
+            \textbf{Classification} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Support}\\
+            \hline
+            BlackScreen & 0.285 & 0.341 & 0.311 & 3,080\\
+            BoundaryHole & 0.137 & 0.113 & 0.124 & 3,369\\
+            CameraClipping & 0.251 & 0.260 & 0.255 & 2,976\\
+            GeometryClipping & 0.117 & 0.159 & 0.135 & 2,976\\
+            GeometryCorruption & 0.267 & 0.279 & 0.272 & 2,976\\
+            Normal & 0.159 & 0.148 & 0.154 & 4,464\\
+            ScreenTear & 0.517 & 0.372 & 0.433 & 3,184\\
+            TextureCorruption & 0.120 & 0.132 & 0.126 & 2,976\\
+            TextureMissing & 0.314 & 0.299 & 0.306 & 3,080\\
+            ZClipping & 0.124 & 0.119 & 0.121 & 3,080\\
+            ZFighting & 0.184 & 0.177 & 0.180 & 2,872\\
+        \end{tabular}
+    \end{center}
+    \label{tab:table7}
+\end{table}
+\begin{table}[h!]
+    \begin{center}
+        \caption{EfficientNet-B0 10 Epoch.}
+        \begin{tabular}{l|c|c|c|c}
+            \textbf{Classification} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Support}\\
+            \hline
+            BlackScreen & 0.302 & 0.316 & 0.309 & 3,080\\
+            BoundaryHole & 0.136 & 0.096 & 0.113 & 3,369\\
+            CameraClipping & 0.253 & 0.245 & 0.249 & 2,976\\
+            GeometryClipping & 0.131 & 0.182 & 0.152 & 2,976\\
+            GeometryCorruption & 0.284 & 0.272 & 0.278 & 2,976\\
+            Normal & 0.166 & 0.176 & 0.171 & 4,464\\
+            ScreenTear & 0.467 & 0.387 & 0.423 & 3,184\\
+            TextureCorruption & 0.119 & 0.128 & 0.123 & 2,976\\
+            TextureMissing & 0.311 & 0.301 & 0.306 & 3,080\\
+            ZClipping & 0.129 & 0.115 & 0.122 & 3,080\\
+            ZFighting & 0.179 & 0.202 & 0.190 & 2,872\\
+        \end{tabular}
+    \end{center}
+    \label{tab:table8}
+\end{table}
+\newpage
+\begin{table}[h!]
+    \begin{center}
+        \caption{MobileNetV3-Small 5 Epoch.}
+        \begin{tabular}{l|c|c|c|c}
+            \textbf{Classification} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Support}\\
+            \hline
+            BlackScreen & 0.303 & 0.315 & 0.309 & 3,080\\
+            BoundaryHole & 0.127 & 0.067 & 0.088 & 3,369\\
+            CameraClipping & 0.159 & 0.328 & 0.214 & 2,976\\
+            GeometryClipping & 0.108 & 0.255 & 0.151 & 2,976\\
+            GeometryCorruption & 0.319 & 0.203 & 0.248 & 2,976\\
+            Normal & 0.190 & 0.047 & 0.075 & 4,464\\
+            ScreenTear & 0.299 & 0.373 & 0.332 & 3,184\\
+            TextureCorruption & 0.099 & 0.100 & 0.100 & 2,976\\
+            TextureMissing & 0.372 & 0.237 & 0.290 & 3,080\\
+            ZClipping & 0.135 & 0.138 & 0.136 & 3,080\\
+            ZFighting & 0.234 & 0.147 & 0.181 & 2,872\\
+        \end{tabular}
+    \end{center}
+    \label{tab:table9}
+\end{table}
+\begin{table}[h!]
+    \begin{center}
+        \caption{MobileNetV3-Small 10 Epoch.}
+        \begin{tabular}{l|c|c|c|c}
+            \textbf{Classification} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Support}\\
+            \hline
+            BlackScreen & 0.340 & 0.309 & 0.324 & 3,080\\
+            BoundaryHole & 0.124 & 0.102 & 0.112 & 3,369\\
+            CameraClipping & 0.255 & 0.210 & 0.230 & 2,976\\
+            GeometryClipping & 0.114 & 0.124 & 0.119 & 2,976\\
+            GeometryCorruption & 0.233 & 0.236 & 0.234 & 2,976\\
+            Normal & 0.159 & 0.188 & 0.172 & 4,464\\
+            ScreenTear & 0.464 & 0.312 & 0.373 & 3,184\\
+            TextureCorruption & 0.108 & 0.121 & 0.114 & 2,976\\
+            TextureMissing & 0.264 & 0.297 & 0.280 & 3,080\\
+            ZClipping & 0.126 & 0.103 & 0.113 & 3,080\\
+            ZFighting & 0.146 & 0.203 & 0.170 & 2,872\\
+        \end{tabular}
+    \end{center}
+    \label{tab:table10}
+\end{table}
+All three models achieved similar performance on the 11-class bug classification task, consistent with the hypothesis that identical data pipelines and training configurations will result in comparable performance across architectures. The larger backbone ResNet50 performs slightly better (22.7\% accuracy at epoch 10), followed by EfficientNet-B0 (21.8\%) and MobileNetV3-Small (20.0\%).
 
+The most reliably detected bug is ScreenTear, followed by BlackScreen, and TextureMissing. The difficulty in identifying the Normal class and the fact that no model exceeds F1 of 0.50 on any class imply that the task itself is challenging for supervised CNNs, rather than architecture being unsuitable. This supports the hypothesis that performance differences stem from backbone capacity and inductive biases.
 
 \chapter{Conclusion \& Suggestion}
 \section{Conclusion}

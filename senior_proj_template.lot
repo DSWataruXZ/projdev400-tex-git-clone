@@ -5,4 +5,10 @@
 \contentsline {table}{\numberline {3.2}{\ignorespaces Bug Detection.\relax }}{6}{table.caption.10}%
 \contentsline {table}{\numberline {3.3}{\ignorespaces Micro F1 by Classification by Model.\relax }}{7}{table.caption.14}%
 \contentsline {table}{\numberline {3.4}{\ignorespaces Aggregate Micro Metrics.\relax }}{8}{table.caption.15}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces ResNet50 5 Epoch.\relax }}{9}{table.caption.19}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces ResNet50 10 Epoch.\relax }}{9}{table.caption.20}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces EfficientNet-B0 5 Epoch.\relax }}{10}{table.caption.21}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces EfficientNet-B0 10 Epoch.\relax }}{10}{table.caption.22}%
+\contentsline {table}{\numberline {3.9}{\ignorespaces MobileNetV3-Small 5 Epoch.\relax }}{11}{table.caption.23}%
+\contentsline {table}{\numberline {3.10}{\ignorespaces MobileNetV3-Small 10 Epoch.\relax }}{11}{table.caption.24}%
 \addvspace {10\p@ }
