@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.9.6)  1 DEC 2025 10:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.9.6)  1 DEC 2025 11:28
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -469,13 +469,13 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.128 	\item S
+l.123 	\item S
               olo/Independent developers that need assistance in game play t...
 [1
 
 ]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-28.
+23.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [2] [3]
@@ -485,7 +485,7 @@ Chapter 2.
 ]
 Chapter 3.
 
-Overfull \hbox (1.45107pt too wide) in paragraph at lines 228--229
+Overfull \hbox (1.45107pt too wide) in paragraph at lines 226--227
 \OT1/ptm/m/n/12 Different CNN back-bones will pro-duce dif-fer-ing lev-els of p
 er-for-mance, where the ResNet50
  []
@@ -493,9 +493,12 @@ er-for-mance, where the ResNet50
 [5
 
 ] [6]
-Overfull \hbox (17.03993pt too wide) in paragraph at lines 268--279
+Overfull \hbox (17.03993pt too wide) in paragraph at lines 270--281
  [] 
  []
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [7] [8]
 Chapter 4.
@@ -503,28 +506,28 @@ Chapter 4.
 
 ] (/home/ian/IdeaProjects/projdev400-tex-git/senior_proj_template.aux)
 Package rerunfilecheck Info: File `senior_proj_template.out' has not changed.
-(rerunfilecheck)             Checksum: A12019EABA84CE2CFD89CA7E8D1EC030;2513.
+(rerunfilecheck)             Checksum: 372202377AC1B1F4EDE731180C5DCD05;2797.
  )
 (\end occurred inside a group at level 1)
 
 ### semi simple group (level 1) entered at line 47 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 12203 strings out of 480247
- 195859 string characters out of 5896107
- 485942 words of memory out of 5000000
- 29950 multiletter control sequences out of 15000+600000
+ 12218 strings out of 480247
+ 196054 string characters out of 5896107
+ 487488 words of memory out of 5000000
+ 29962 multiletter control sequences out of 15000+600000
  485256 words of font info for 57 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 67i,8n,77p,1172b,448s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 67i,8n,77p,1170b,448s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</us
 r/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive
 /texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
 Output written on /home/ian/IdeaProjects/projdev400-tex-git/senior_proj_templat
-e.pdf (14 pages, 54415 bytes).
+e.pdf (14 pages, 57287 bytes).
 PDF statistics:
- 205 PDF objects out of 1000 (max. 8388607)
- 183 compressed objects within 2 object streams
- 46 named destinations out of 1000 (max. 500000)
- 161 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 218 PDF objects out of 1000 (max. 8388607)
+ 196 compressed objects within 2 object streams
+ 49 named destinations out of 1000 (max. 500000)
+ 177 words of extra memory for PDF output out of 10000 (max. 10000000)
 

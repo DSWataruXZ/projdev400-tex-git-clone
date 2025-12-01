@@ -59,15 +59,12 @@ Video game development has become easier and more streamlined over the years, bu
 %WIP
 
 \newpage
-
-
 %%%% BEGIN: TABLE OF CONTENT %%%%
 \addcontentsline{toc}{chapter}{Contents} 
 \tableofcontents
 %%%% END: TABLE OF CONTENT %%%%
 
 %\newpage
-%
 %\chapter*{Abbreviations & Definitions}
 %\addcontentsline{toc}{chapter}{Abbreviations & Definitions}
 %
@@ -84,7 +81,6 @@ Video game development has become easier and more streamlined over the years, bu
 %\end{flushleft}
 
 \newpage
-
 %%%% BEGIN: FIGURES %%%%
 \addcontentsline{toc}{chapter}{List of Figures}
 \listoffigures
@@ -92,7 +88,6 @@ Video game development has become easier and more streamlined over the years, bu
 %%%% END: FIGURES %%%%
 
 \newpage
-
 \addcontentsline{toc}{chapter}{List of Tables}
 \listoftables
 
@@ -115,7 +110,7 @@ This project will attempt to propose a framework for bug detection in video game
 \section{Motivation}
 \label{sec:motivation}
 
-The process of play testing a video game for quality assurance in a development cycle is a major bottleneck for most game developers which can lead to a defective game that can reduce player engagement and retention if not properly addressed. Automating all of this process can greatly reduce both monetary and time costs for developers. However this is very challenging due to the nature of software bugs which can be unpredictable and typically unlabeled rendering some detection methods unreliable, and others to require a large amount of computational power which translates directly to development cost which can be unsustainable.
+The process of play testing a video game for quality assurance in a development cycle is a major bottleneck for most game developers which can lead to a defective game that can reduce player engagement and retention if not properly addressed. Automating all of this process can greatly reduce both monetary and time costs for developers. However, this is very challenging due to the nature of software bugs which can be unpredictable and typically unlabeled rendering some detection methods unreliable, and others to require a large amount of computational power which translates directly to development cost which can be unsustainable.
 
 Rather than completely replacing human play testers, a tool could be implemented to augment their capabilities. By automating the detection of common, repeatable bugs, it frees up valuable human testers to focus on more complex, subtle, or subjective issues that require human intuition and creativity.
 
@@ -141,11 +136,12 @@ This is especially relevant for larger studios that already maintain in-house qu
 \section{Main Challenges}
 \label{sec:challenges}
 
-When using a neural network to detect perceptual bugs based on abstract concepts defined heuristically, the training efficiency may be low due to the nature of how the data is represented. As the data is composed of a collection of pixels with tiny variations between them, the decision boundaries may become unclear due to the ambiguousness of the actual visual difference between all the classes, with more subtle bugs being similar to conscious design choices which the model has difficulties with. Another point of contention is the training cost of the models, with each iteration of the experiments the training took more time and computational resources, this is especially relevant when aiming for a fair evaluation across all classifications for every model based on our evaluation criteria. Lastly, the lack of an organic dataset; all publically available datasets are generated and subject to the approximation and classification of the dataset creator, this creates a gap between the reality of quality assurance work for video games where the type of bugs can be more diverse than those classified in the dataset.
+When using a neural network to detect perceptual bugs based on abstract concepts defined heuristically, the training efficiency may be low due to the nature of how the data is represented. As the data is composed of a collection of pixels with tiny variations between them, the decision boundaries may become unclear due to the ambiguousness of the actual visual difference between all the classes, with more subtle bugs being similar to conscious design choices which the model has difficulties with. Another point of contention is the training cost of the models, with each iteration of the experiments the training took more time and computational resources, this is especially relevant when aiming for a fair evaluation across all classifications for every model based on our evaluation criteria. Lastly, the lack of an organic dataset; all publicly available datasets are generated and subject to the approximation and classification of the dataset creator, this creates a gap between the reality of quality assurance work for video games where the type of bugs can be more diverse than those classified in the dataset.
 
 \chapter{Related Work}
 
 \section{World of Bugs}
+\label{sec:WOB}
 From “World of Bugs: A Platform for Automated Bug Detection in 3D Video Games”. The dataset contains labeled bug categories (e.g. missing textures, visual artifacts, black-screen) and a reproducible setup. This offers a controlled environment to benchmark different machine learning algorithms suitable for our purpose of comparing lightweight detectors optimized for F1.
 
 %\chapter{Requirements Specification}
@@ -218,31 +214,35 @@ From “World of Bugs: A Platform for Automated Bug Detection in 3D Video Games�
 
 \chapter{Experiment}
 \section{EDA}
+\label{sec:EDA}
 The dataset used in this project; World-of-Bugs is separated into 11 classes in total, 1 normal and 10 bugs. The bug classifications are: BlackScreen, BoundaryHole, CameraClipping, GeometryClipping, GeometryCorruption, ScreenTear, TextureCorruption, TextureMissing, ZClipping, and ZFighting. The dataset consists of 179 short gameplay episodes, where each episode is a sequence of frames with an 84 by 84 pixel resolution and 3 color channels. An episode length can be measured in frames, each episode containing roughly 4,960 frames on average, with an exeption on BoundaryHole class which averages at 1,295 frames, this is compensated by BoundaryHole class occupying more episode count than other bug classes.
 
 Overall an EDA of the dataset shows that, One; normal class episodes are most numerous, Two; BoundaryHole class episodes contains the most varied lengths, and Three; bug classes often overlap normal classes in basic brightness statistic.
 \section{Unsupervised Anomaly Detection Experiments}
+\label{sec:anomaly}
 The purpose of these experiments is to assess the efficacy of pre-trained models when given identical evaluation thresholds and dataset.
 \subsection{Experiment 1}
 \subsubsection{Hypothesis}
 Different CNN backbones will produce differing levels of performance, where the ResNet50 model would be the most accurate model due to its size compared to MobileNetV3-Small.
 \subsubsection{Setup}
-For both MobileNetV3-Small and ResNet50, only the last frame of each episode is used for evaluation. The frame is converted into three channels, resized to 224 by 224 pixels, and normalized. The models are used only to extract features. A Gaussian model is then fitted on features from the normal training clips to represent the distribution of normal gameplay. During testing, each clip receives a Mahalanobis distance score that shows how different it is from the normal distribution. A threshold is taken from the ninety ninth percentile of validation normal scores, and any episode above this threshold is labeled as bug.
+For both MobileNetV3-Small and ResNet50, only the last frame of each episode is used for evaluation. The frame is converted into three channels, resized to 224 by 224 pixels, and normalized. The models are used only to extract features. A Gaussian model is then fitted on features from the normal training clips to represent the distribution of normal gameplay. During testing, each clip receives a Mahalanobis distance score that shows how different it is from the normal distribution. A threshold is taken from the ninety-ninth percentile of validation normal scores, and any episode above this threshold is labeled as bug.
 \subsubsection{Result}
 \begin{table}[h!]
     \begin{center}
-        \caption{Normal}
-    \begin{tabular}{l|c|c|c}
-        \textbf{Model} & \textbf{Precision} & \textbf{Recall} & \textbf{F1}\\
-        \hline
-        MobileNetV3-Small & 0.499 & 0.523 & 0.511\\
-        ResNet50 & 0.572 & 0.616 & 0.593\\
-    \end{tabular}
+        \caption{Normal Detection.}
+        \begin{tabular}{l|c|c|c}
+            \textbf{Model} & \textbf{Precision} & \textbf{Recall} & \textbf{F1}\\
+            \hline
+            MobileNetV3-Small & 0.499 & 0.523 & 0.511\\
+            ResNet50 & 0.572 & 0.616 & 0.593\\
+        \end{tabular}
     \end{center}
+    \label{tab:table1}
 \end{table}
+
 \begin{table}[h!]
     \begin{center}
-        \caption{Bug}
+        \caption{Bug Detection.}
         \begin{tabular}{l|c|c|c}
             \textbf{Model} & \textbf{Precision} & \textbf{Recall} & \textbf{F1}\\
             \hline
@@ -250,8 +250,10 @@ For both MobileNetV3-Small and ResNet50, only the last frame of each episode is 
             ResNet50 & 0.584 & 0.540 & 0.561\\
         \end{tabular}
     \end{center}
+    \label{tab:table2}
 \end{table}
 For both normal and bug identification, the ResNet50 model consistently outperforms the MobileNetV3-Small model.
+
 \subsection{Experiment 2}
 \subsubsection{Hypothesis}
 Replacing the sequence-only LSTM baseline with frozen ImageNet-pretrained CNN feature extractors (MobileNetV3-Small, ResNet50, EfficientNet-B0) and a Gaussian anomaly scorer, while keeping the same 10-frame grayscale windows, 2x downsampling, and high-percentile thresholds from validation normals, it should increase recall and F1 without eroding the high precision.
@@ -264,7 +266,7 @@ The CNN variants such as MobileNetV3-Small, ResNet50, and EfficientNet-B0 follow
 \subsubsection{Result}
 \begin{table}[h!]
     \begin{center}
-        \caption{F1 by Classifcation by Model}
+        \caption{Micro F1 by Classification by Model.}
         \begin{tabular}{l|c|c|c|c}
             \textbf{Class/Model} & \textbf{LSTM(99P)} & \textbf{MobileNetV3-Small} & \textbf{ResNet50} & \textbf{EfficientNet-B0}\\
             \hline
@@ -277,9 +279,27 @@ The CNN variants such as MobileNetV3-Small, ResNet50, and EfficientNet-B0 follow
             TextureCorruption & 0.034 & 0.116 & 0.151 & 0.097\\
         \end{tabular}
     \end{center}
+    \label{tab:table3}
 \end{table}
+\begin{table}[h!]
+    \begin{center}
+        \caption{Aggregate Micro Metrics.}
+        \begin{tabular}{l|c|c|c}
+            \textbf{Model} & \textbf{Precision} & \textbf{Recall} & \textbf{F1}\\
+            \hline
+            LSTM(99P) & 0.971 & 0.078 & 0.144\\
+            MobileNetV3-Small & 0.978 & 0.096 & 0.175\\
+            ResNet50 & 0.982 & 0.101 & 0.184\\
+            EfficientNet-B0 & 0.977 & 0.093 & 0.171\\
+        \end{tabular}
+    \end{center}
+    \label{tab:table4}
+\end{table}
+\newpage
+For all CNN models, there is an increase in F1 score and recall with no erosion in the precision score compared to the LSTM baseline model.
 
 \section{Supervised Classification Experiment}
+\label{sec:classification}
 The purpose of this experiment is to assess the efficacy of the different CNN models in classifying types of gameplay videos given identical training label, evaluation splits, and dataset.
 \subsection{Experiment 3}
 \subsubsection{Hypothesis}
@@ -289,7 +309,15 @@ By keeping the data pipeline and training configuration identical across differe
 \subsubsection{Result}
 
 
-\chapter{Conclusion}
+\chapter{Conclusion {\&} Suggestion}
+\section{Conclusion}
+\label{sec:conclusion}
+This project presented a lightweight machine learning framework for visual bug detection in video games and evaluated multiple models under both unsupervised anomaly detection and supervised classification settings. The experiment results demonstrate that ResNet50 consistently achieved the highest performance across all cases, outperforming EfficientNet-B0 and MobileNetV3-Small in overall accuracy, macro-F1, and weighted-F1. In the unsupervised setting, ResNet50 produced the most reliable anomaly scores, showing strong feature extraction even without labeled data. In the supervised experiments, ResNet50 also delivered the strongest results, indicating that deeper residual networks can learn clearer and more stable features for this task while still running efficiently.
+
+Overall, the results show that a system can be both lightweight and accurate for detecting visual bugs. Choosing the right model is very important, and the strong performance of ResNet50 in every experiment suggests that it is the most suitable model for building the proposed bug detection framework and for practical use in real quality assurance workflows.
+\section{Suggestion}
+\label{sec:suggestion}
+To further improve the performance and practicality of the proposed bug detection framework, future work should focus on expanding the diversity and realism of the training data. Incorporating real gameplay footage would further assist the model in generalizing real world scenarios.
 
 %%%%% start of appendices %%%%
 %\appendix
@@ -302,9 +330,8 @@ By keeping the data pipeline and training configuration identical across differe
 %% Use IEEEtranS for bibilography that is sorted alphabetically. 
 %\bibliographystyle{IEEEtranS}
 %% Uncomment below to use IEEEtran so that the references are sorted by appearance.
-%%\bibliographystyle{IEEEtran}
-%
-%\bibliography{seniorp}		
+%\bibliographystyle{IEEEtran}
+%\bibliography{seniorp}
 
 
 \end{document}

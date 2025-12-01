@@ -23,7 +23,9 @@
 \contentsline {subsubsection}{Result}{7}{section*.12}%
 \contentsline {section}{\numberline {3.3}Supervised Classification Experiment}{8}{section.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}Experiment 3}{8}{subsection.3.3.1}%
-\contentsline {subsubsection}{Hypothesis}{8}{section*.14}%
-\contentsline {subsubsection}{Setup}{8}{section*.15}%
-\contentsline {subsubsection}{Result}{8}{section*.16}%
-\contentsline {chapter}{\numberline {4}Conclusion}{9}{chapter.4}%
+\contentsline {subsubsection}{Hypothesis}{8}{section*.15}%
+\contentsline {subsubsection}{Setup}{8}{section*.16}%
+\contentsline {subsubsection}{Result}{8}{section*.17}%
+\contentsline {chapter}{\numberline {4}Conclusion {\&} Suggestion}{9}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Conclusion}{9}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Suggestion}{9}{section.4.2}%
